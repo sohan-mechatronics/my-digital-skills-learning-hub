@@ -542,7 +542,12 @@ footer p {
 
 <!-- HERO IMAGE -->
 
-<section class="hero" aria-label="Engineering Learning Hub banner"></section>
+<section class="hero" aria-label="Engineering Learning Hub banner">
+    <h1 class="hero-title">
+        WELCOME TO MY<br>
+        ENGINEERING LEARNING HUB
+    </h1>
+</section>
 
 <!-- HEADER -->
 
@@ -993,6 +998,34 @@ diaryForm.addEventListener("submit", function(event) {
 
 displayRecords();
 </script>
+/* HERO WELCOME TEXT */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-title {
+    text-align: center;
+    color: #ffffff;
+    font-size: clamp(24px, 4vw, 48px);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #00d9ff;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.hero-title:hover {
+    color: #00eaff;
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 20px #00eaff,
+        0 0 40px #008cff;
+    transform: scale(1.03);
+}
 
 </body>
 </html>
