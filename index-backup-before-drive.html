@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK Engineering Learning Hub</title>
+
+<style>
+:root {
+    --navy: #071a36;
+    --blue: #087db4;
+    --cyan: #00d9ee;
+    --text: #101b35;
+    --muted: #5d6878;
+    --surface: #ffffff;
+    --background: #f5f9ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.container {
+    width: 95%;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* HERO */
+
+.hero {
+    height: 270px;
+    margin-top: 15px;
+    border-radius: 18px;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(3,12,28,.08),rgba(3,12,28,.12)),
+        url("hero-engineering.png") center/cover no-repeat;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    margin-top: 15px;
+    background: var(--navy);
+    color: white;
+    border-radius: 15px;
+    padding: 15px 20px;
+    border: 1px solid #24496e;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: nowrap;
+}
+
+.logo {
+    font-size: clamp(18px, 2vw, 27px);
+    font-weight: 900;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    min-width: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    background: #193b60;
+    padding: 10px 11px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: .25s;
+}
+
+nav a:hover {
+    background: var(--blue);
+    transform: translateY(-2px);
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 115px;
+    padding: 19px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,.8);
+    box-shadow: 0 4px 10px rgba(0,0,0,.06);
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0,0,0,.12);
+}
+
+.card-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.card h2 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.card p {
+    font-size: 13px;
+}
+
+.blue { background: #c9e9ff; }
+.orange { background: #ffefd8; }
+.pink { background: #ffd9e8; }
+.green { background: #d3f8e9; }
+.purple { background: #e1dcff; }
+
+.projects {
+    grid-column: 1 / -1;
+    min-height: 75px;
+}
+
+/* SECTIONS */
+
+.section {
+    margin-top: 32px;
+    scroll-margin-top: 90px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: 26px;
+}
+
+.heading-line {
+    height: 3px;
+    flex: 1;
+    background: linear-gradient(90deg,#1477c9,transparent);
+    border-radius: 10px;
+}
+
+/* MODULES */
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 13px;
+}
+
+.module-card {
+    background: #dceeff;
+    border: 1px solid #c8e4ff;
+    border-radius: 14px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    min-height: 76px;
+    transition: .2s;
+}
+
+.module-card:hover {
+    background: #c4e5ff;
+    transform: translateY(-3px);
+}
+
+.module-icon {
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+/* CONTENT CARDS */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+
+.content-card {
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #dce8f5;
+    box-shadow: 0 3px 9px rgba(0,0,0,.05);
+    transition: .2s;
+}
+
+.content-card:hover {
+    box-shadow: 0 6px 15px rgba(0,0,0,.09);
+}
+
+.content-card h3 {
+    margin-bottom: 7px;
+    font-size: 18px;
+}
+
+.content-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.content-card a {
+    color: #1266a5;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+/* LESSONS */
+
+.lesson-list {
+    display: grid;
+    gap: 11px;
+}
+
+.lesson-item {
+    background: white;
+    padding: 17px;
+    border-radius: 12px;
+    border: 1px solid #dce8f5;
+}
+
+.lesson-item strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.lesson-item p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+kbd {
+    background: #e3ebf5;
+    border: 1px solid #c8d4e2;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* DAILY LEARNING DIARY */
+
+.diary-intro {
+    color: var(--muted);
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.diary-form {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #dce8f5;
+    margin-bottom: 18px;
+}
+
+.diary-form label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 5px;
+    font-size: 14px;
+}
+
+.diary-form input,
+.diary-form select,
+.diary-form textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd9e8;
+    border-radius: 8px;
+    font: inherit;
+    background: #fbfdff;
+}
+
+.diary-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.primary-button {
+    margin-top: 14px;
+    background: #087db4;
+    color: white;
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #075c8b;
+}
+
+.diary-list {
+    display: grid;
+    gap: 12px;
+}
+
+.diary-entry {
+    background: white;
+    border: 1px solid #dce8f5;
+    border-left: 4px solid #087db4;
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.diary-entry h3 {
+    margin-bottom: 5px;
+}
+
+.diary-entry p {
+    color: var(--muted);
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.entry-meta {
+    font-size: 12px;
+    color: #087db4;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.delete-button {
+    margin-top: 10px;
+    border: 1px solid #e5b7b7;
+    background: #fff0f0;
+    color: #a12a2a;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.empty-message {
+    color: var(--muted);
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px dashed #cbd9e8;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 42px;
+    background: var(--navy);
+    color: white;
+    border-radius: 17px 17px 0 0;
+    padding: 25px;
+    text-align: center;
+}
+
+footer strong {
+    color: #45e5f4;
+    font-size: 22px;
+}
+
+footer p {
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .header-content {
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    nav a {
+        padding: 9px 8px;
+        font-size: 11px;
+    }
+
+    .dashboard {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .module-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .hero {
+        height: 180px;
+    }
+
+    header {
+        padding: 12px;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .logo {
+        text-align: center;
+        font-size: 21px;
+    }
+
+    nav {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .dashboard {
+        gap: 10px;
+    }
+
+    .card {
+        min-height: 130px;
+        padding: 12px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .card-icon {
+        font-size: 25px;
+    }
+
+    .card h2 {
+        font-size: 14px;
+    }
+
+    .card p {
+        font-size: 12px;
+    }
+
+    .projects {
+        grid-column: 1 / -1;
+        min-height: 85px;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .module-grid {
+        gap: 9px;
+    }
+
+    .module-card {
+        padding: 12px;
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .module-icon {
+        font-size: 21px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* HERO WELCOME TEXT */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-title {
+    text-align: center;
+    color: #ffffff;
+    font-size: clamp(24px, 4vw, 48px);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #00d9ff;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.hero-title:hover {
+    color: #00eaff;
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 20px #00eaff,
+        0 0 40px #008cff;
+    transform: scale(1.03);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HERO IMAGE -->
+
+<section class="hero" aria-label="Engineering Learning Hub banner">
+    <h1 class="hero-title">
+        WELCOME TO MY<br>
+        ENGINEERING LEARNING HUB
+    </h1>
+</section>
+
+<!-- HEADER -->
+
+<header id="home">
+    <div class="header-content">
+
+        <div class="logo">
+            <span>SK</span> ENGINEERING HUB
+        </div>
+
+        <nav>
+            <a href="#home">⌂ Home</a>
+            <a href="#modules">▱ Modules</a>
+            <a href="#lessons">▤ Lessons</a>
+            <a href="#tools">⚒ Tools</a>
+            <a href="#projects">⚙ Projects</a>
+            <a href="#communication">✉ Communication</a>
+            <a href="#diary">▤ Diary</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- DASHBOARD -->
+
+<main class="dashboard">
+
+    <a href="#progress" class="card blue">
+        <div class="card-icon">▣</div>
+        <div>
+            <h2>01. Dashboard</h2>
+            <p>Learning progress and overview</p>
+        </div>
+    </a>
+
+    <a href="#modules" class="card orange">
+        <div class="card-icon">▱</div>
+        <div>
+            <h2>02. Learning Modules</h2>
+            <p>Digital and engineering skills</p>
+        </div>
+    </a>
+
+    <a href="#lessons" class="card pink">
+        <div class="card-icon">▤</div>
+        <div>
+            <h2>03. Practical Lessons</h2>
+            <p>Step-by-step tutorials</p>
+        </div>
+    </a>
+
+    <a href="#tools" class="card green">
+        <div class="card-icon">⚒</div>
+        <div>
+            <h2>04. Engineering Tools</h2>
+            <p>Software and useful websites</p>
+        </div>
+    </a>
+
+    <a href="#projects" class="card purple projects">
+        <div class="card-icon">⚙</div>
+        <div>
+            <h2>05. My Practical Projects</h2>
+            <p>Website building, publishing, QR generation and more.</p>
+        </div>
+    </a>
+
+</main>
+
+<!-- LEARNING MODULES -->
+
+<section class="section" id="modules">
+
+    <div class="section-heading">
+        <h2>▱ Learning Modules</h2>
+        <div class="heading-line"></div>
+    </div>
+
+    <div class="module-grid">
+
+        <div class="module-card"><span class="module-icon">〈/〉</span>Web Development</div>
+        <div class="module-card"><span class="module-icon">▣</span>Computer Basics</div>
+        <div class="module-card"><span class="module-icon">〈/〉</span>Code Development</div>
+        <div class="module-card"><span class="module-icon">◉</span>Git & GitHub</div>
+        <div class="module-card"><span class="module-icon">☁</span>Website Publishing</div>
+        <div class="module-card"><span class="module-icon">▦</span>Digital Sharing</div>
+        <div class="module-card"><span class="module-icon">⚙</span>Engineering Technology</div>
+        <div class="module-card"><span class="module-icon">▣</span>Programming & AI</div>
+        <div class="module-card"><span class="module-icon">🤖</span>Robotics & Automation</div>
+        <div class="module-card"><span class="module-icon">⚡</span>Electrical & Electronics</div>
+        <div class="module-card"><span class="module-icon">🔌</span>Embedded Systems & IoT</div>
+        <div class="module-card"><span class="module-icon">✉</span>Corporate Communication</div>
+
+    </div>
+
+</section>
+
+<!-- LEARNING OVERVIEW -->
+
+<section class="section" id="progress">
+
+    <div class="section-heading">
+        <h2>Learning Overview</h2>
+        <div class="heading-line"></div>
+    </div>
+
+    <div class="content-grid">
+
+        <div class="content-card">
+            <h3>Learning Progress</h3>
+            <p>My learning journey, practical activities and completed topics.</p>
+        </div>
+
+        <div class="content-card">
+            <h3>Learning Goals</h3>
+            <p>Develop digital, programming, communication and engineering skills through practice.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRACTICAL LESSONS -->
+
+<section class="section" id="lessons">
+
+    <div class="section-heading">
+        <h2>Practical Lessons</h2>
+        <div class="heading-line"></div>
+    </div>
+
+    <div class="lesson-list">
+
+        <div class="lesson-item">
+            <strong>01. Creating a Project Folder</strong>
+            <p>Open File Explorer using Windows + E. Navigate to the desired location, right-click, select New → Folder and enter the folder name.</p>
+        </div>
+
+        <div class="lesson-item">
+            <strong>02. Opening a Folder in VS Code</strong>
+            <p>Open VS Code → File → Open Folder → Select the existing project folder.</p>
+        </div>
+
+        <div class="lesson-item">
+            <strong>03. Creating an HTML File in VS Code</strong>
+            <p>Use Explorer → New File → Enter index.html.</p>
+        </div>
+
+        <div class="lesson-item">
+            <strong>04. Creating HTML Using Notepad</strong>
+            <p>Write HTML in Notepad. Select Save As, choose All Files, select UTF-8 and save the filename as index.html.</p>
+        </div>
+
+        <div class="lesson-item">
+            <strong>05. HTML Code Formatting in VS Code</strong>
+            <p>Press <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>F</kbd> to format the document.</p>
+            <p>Alternatively, press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>, search Format Document and select HTML Language Features if prompted.</p>
+            <p>Save using <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p>
+        </div>
+
+        <div class="lesson-item">
+            <strong>06. Creating a GitHub Repository</strong>
+            <p>Sign in to GitHub, create a new repository and upload the website files.</p>
+        </div>
+
+        <div class="lesson-item">
+            <strong>07. Publishing with GitHub Pages</strong>
+            <p>Settings → Pages → Deploy from a branch → main → /(root) → Save.</p>
+        </div>
+
+        <div class="lesson-item">
+            <strong>08. Shortening a Website URL</strong>
+            <p>Use Bitly to create a shorter and easier-to-share website link.</p>
+        </div>
+
+        <div class="lesson-item">
+            <strong>09. Creating a QR Code</strong>
+            <p>Use QR Code Monkey, enter the website URL, generate and download the QR code, then test it by scanning.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ENGINEERING TOOLS -->
+
+<section class="section" id="tools">
+
+    <div class="section-heading">
+        <h2>Engineering Tools & Websites</h2>
+        <div class="heading-line"></div>
+    </div>
+
+    <div class="content-grid">
+
+        <div class="content-card">
+            <h3>GitHub</h3>
+            <p>Code repository and project management.</p>
+            <a href="https://github.com/" target="_blank" rel="noopener">Visit Website ↗</a>
+        </div>
+
+        <div class="content-card">
+            <h3>GitHub Pages</h3>
+            <p>Publish static websites online.</p>
+            <a href="https://pages.github.com/" target="_blank" rel="noopener">Visit Website ↗</a>
+        </div>
+
+        <div class="content-card">
+            <h3>Bitly</h3>
+            <p>Shorten long website URLs.</p>
+            <a href="https://bitly.com/" target="_blank" rel="noopener">Visit Website ↗</a>
+        </div>
+
+        <div class="content-card">
+            <h3>QR Code Monkey</h3>
+            <p>Create custom QR codes.</p>
+            <a href="https://www.qrcode-monkey.com/" target="_blank" rel="noopener">Visit Website ↗</a>
+        </div>
+
+        <div class="content-card">
+            <h3>Visual Studio Code</h3>
+            <p>Code editor for website development.</p>
+            <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">Visit Website ↗</a>
+        </div>
+
+        <div class="content-card">
+            <h3>Notepad</h3>
+            <p>Basic text editor available in Windows.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="section" id="projects">
+
+    <div class="section-heading">
+        <h2>My Practical Projects</h2>
+        <div class="heading-line"></div>
+    </div>
+
+    <div class="content-grid">
+
+        <div class="content-card">
+            <h3>01. Professional Contact Website</h3>
+            <p>Created a professional contact website using HTML and CSS, featuring contact information and a mailto-based message form.</p>
+            <p><strong>Tools:</strong> HTML, CSS, VS Code, GitHub Pages, Bitly and QR Code Monkey.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COMMUNICATION -->
+
+<section class="section" id="communication">
+
+    <div class="section-heading">
+        <h2>Communication & Professional English</h2>
+        <div class="heading-line"></div>
+    </div>
+
+    <div class="content-grid">
+
+        <div class="content-card">
+            <h3>01. Corporate English</h3>
+            <p>Professional vocabulary, workplace expressions, business conversations and confident English communication.</p>
+        </div>
+
+        <div class="content-card">
+            <h3>02. Professional Email Writing</h3>
+            <p>Formal emails, follow-up emails, leave requests, internship applications and workplace correspondence.</p>
+        </div>
+
+        <div class="content-card">
+            <h3>03. Cover Letter Writing</h3>
+            <p>Professional cover letters for internships, graduate engineer trainee roles and job applications.</p>
+        </div>
+
+        <div class="content-card">
+            <h3>04. Business Communication</h3>
+            <p>Workplace etiquette, professional conversations, meetings and presentation skills.</p>
+        </div>
+
+        <div class="content-card">
+            <h3>05. Interview Communication</h3>
+            <p>Self-introduction, HR interview questions, technical interview communication and confidence building.</p>
+        </div>
+
+        <div class="content-card">
+            <h3>06. Professional Writing</h3>
+            <p>Applications, reports, LinkedIn messages, formal requests and professional documentation.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DAILY LEARNING DIARY -->
+
+<section class="section" id="diary">
+
+    <div class="section-heading">
+        <h2>Daily Learning Diary</h2>
+        <div class="heading-line"></div>
+    </div>
+
+    <p class="diary-intro">
+        Record the concepts, technical terms, formulas and skills you learn every day.
+    </p>
+
+    <form class="diary-form" id="diaryForm">
+
+        <label for="entryTitle">Topic / Title</label>
+        <input type="text" id="entryTitle" placeholder="Example: What is a PLC?" required>
+
+        <label for="entryCategory">Category</label>
+        <select id="entryCategory" required>
+            <option value="Engineering">Engineering</option>
+            <option value="Programming">Programming</option>
+            <option value="Robotics & Automation">Robotics & Automation</option>
+            <option value="AI & Technology">AI & Technology</option>
+            <option value="Communication">Communication</option>
+            <option value="Career Development">Career Development</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="entryDate">Learning Date</label>
+        <input type="date" id="entryDate" required>
+
+        <label for="entryDescription">What did you learn?</label>
+        <textarea id="entryDescription" placeholder="Write your explanation, notes, formula or important points..." required></textarea>
+
+        <button type="submit" class="primary-button">+ Add Learning Entry</button>
+
+    </form>
+
+    <div class="section-heading">
+        <h2>My Learning Records</h2>
+     
+        <div class="heading-line"></div>
+</div>
+
+<div class="diary-list" id="diaryList">
+    <p class="empty-message">
+        No learning records yet. Add your first learning entry above.
+    </p>
+</div>
+</section>
+
+</div>
+
+<!-- DAILY LEARNING DIARY SCRIPT -->
+
+<script>
+const diaryForm = document.getElementById("diaryForm");
+const diaryList = document.getElementById("diaryList");
+const dateInput = document.getElementById("entryDate");
+
+let learningRecords = JSON.parse(
+    localStorage.getItem("skLearningRecords") || "[]"
+);
+
+dateInput.value = new Date().toISOString().split("T")[0];
+
+function saveRecords() {
+    localStorage.setItem(
+        "skLearningRecords",
+        JSON.stringify(learningRecords)
+    );
+}
+
+function displayRecords() {
+    diaryList.innerHTML = "";
+
+    if (learningRecords.length === 0) {
+        const message = document.createElement("p");
+        message.className = "empty-message";
+        message.textContent =
+            "No learning records yet. Add your first learning entry above.";
+        diaryList.appendChild(message);
+        return;
+    }
+
+    learningRecords.forEach((record, index) => {
+        const entry = document.createElement("div");
+        entry.className = "diary-entry";
+
+        const title = document.createElement("h3");
+        title.textContent = record.title;
+
+        const meta = document.createElement("div");
+        meta.className = "entry-meta";
+        meta.textContent = record.category + " | " + record.date;
+
+        const description = document.createElement("p");
+        description.textContent = record.description;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "Delete Entry";
+
+        deleteButton.addEventListener("click", function() {
+            if (confirm("Are you sure you want to delete this entry?")) {
+                learningRecords.splice(index, 1);
+                saveRecords();
+                displayRecords();
+            }
+        });
+
+        entry.append(title, meta, description, deleteButton);
+        diaryList.appendChild(entry);
+    });
+}
+
+diaryForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const title = document.getElementById("entryTitle").value.trim();
+    const category = document.getElementById("entryCategory").value;
+    const date = dateInput.value;
+    const description =
+        document.getElementById("entryDescription").value.trim();
+
+    if (!title || !date || !description) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    learningRecords.unshift({
+        title: title,
+        category: category,
+        date: date,
+        description: description
+    });
+
+    saveRecords();
+    displayRecords();
+
+    diaryForm.reset();
+    dateInput.value = new Date().toISOString().split("T")[0];
+
+    alert("Learning entry saved successfully!");
+});
+
+displayRecords();
+</script>
+
+</body>
+</html>

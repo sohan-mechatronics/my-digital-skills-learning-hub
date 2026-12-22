@@ -974,8 +974,7 @@ function displayRecords() {
         meta.textContent = record.category + " | " + record.date;
 
         const description = document.createElement("p");
-        description.textContent = record.description;
-
+       description.textContent = record.description || record.learning || "";
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
         deleteButton.className = "delete-button";
@@ -1018,13 +1017,58 @@ diaryForm.addEventListener("submit", function(event) {
     saveRecords();
     displayRecords();
 
+    fetch("https://script.google.com/macros/s/AKfycbwhIQo5eaMXFt02tlshDPcKHGtH6M_oMGNrFoBIL0U9TVcpJuB9vQdbLdJt-rkzW8Xc/exec", {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify({
+        title: title,
+        category: category,
+        date: date,
+        learning: description,
+        status: "In Progress"
+    })
+});
+
     diaryForm.reset();
     dateInput.value = new Date().toISOString().split("T")[0];
 
     alert("Learning entry saved successfully!");
 });
 
-displayRecords();
+async function loadCloudRecords() {
+  try {
+    const response = await fetch(
+      "https://script.google.com/macros/s/AKfycbwhIQo5eaMXFt02tlshDPcKHGtH6M_oMGNrFoBIL0U9TVcpJuB9vQdbLdJt-rkzW8Xc/exec"
+    );
+
+    const records = await response.json();
+
+    if (!Array.isArray(records)) {
+      throw new Error("Invalid records received");
+    }
+
+    learningRecords = records.map(record => ({
+      title: record.title || "",
+      category: record.category || "",
+      date: record.date || "",
+      description: record.learning || "",
+      status: record.status || "In Progress"
+    }));
+
+    saveRecords();
+    displayRecords();
+
+  } catch (error) {
+    console.error("Cloud records loading failed:", error);
+    displayRecords();
+  }
+}
+
+loadCloudRecords();
+
 </script>
 
 </body>
