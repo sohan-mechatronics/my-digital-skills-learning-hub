@@ -165,6 +165,29 @@ nav a:hover {
     grid-column: 1 / -1;
     min-height: 75px;
 }
+/* DASHBOARD FEATURE CARDS - PROJECTS & QUIZ */
+
+.dashboard-feature-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.dashboard-feature-row .card {
+    grid-column: auto;
+    min-width: 0;
+    min-height: 115px;
+    height: 100%;
+}
+
+@media (max-width: 600px) {
+    .dashboard-feature-row {
+        grid-template-columns: 1fr;
+    }
+}
 
 /* SECTIONS */
 
@@ -561,6 +584,414 @@ footer p {
         0 0 40px #008cff;
     transform: scale(1.03);
 }
+/* =========================================
+   SK CALC PRO - PROFESSIONAL DESIGN
+========================================= */
+
+#calculator {
+    width: 100%;
+    scroll-margin-top: 100px;
+}
+
+#calculator .section-heading {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+/* MAIN THREE-COLUMN LAYOUT */
+
+.calc-main-layout {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(170px, 210px) minmax(0, 1fr) minmax(170px, 210px);
+    align-items: center;
+    gap: 18px;
+    margin: 20px auto;
+}
+
+/* CALCULATOR BODY */
+
+.calculator-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px;
+    box-sizing: border-box;
+    background: linear-gradient(145deg, #101b2d, #172b43);
+    border: 1px solid #245477;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* TOP BRAND */
+
+.calculator-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.calculator-brand {
+    color: #27e0d5;
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.calc-status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #075e69;
+    color: #7ffcf2;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* MODE SELECTOR */
+
+.calc-mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.calc-mode-tabs button {
+    min-width: 0;
+    padding: 12px 6px;
+    border: 1px solid #315675;
+    border-radius: 9px;
+    background: #1b3049;
+    color: #d5e7f5;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.calc-mode-tabs button:hover,
+.calc-mode-tabs button.active {
+    background: #087f91;
+    color: #ffffff;
+    border-color: #20d5d0;
+}
+
+/* DISPLAY PANEL */
+
+.calc-display-panel {
+    padding: 16px;
+    margin-bottom: 18px;
+    background: #dce9e5;
+    border: 3px solid #54736c;
+    border-radius: 12px;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.calc-display-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+    color: #36574d;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+#calc-expression {
+    min-height: 22px;
+    overflow-wrap: anywhere;
+    text-align: right;
+    color: #526b60;
+    font-size: 13px;
+}
+
+#calc-display {
+    display: block;
+    width: 100%;
+    height: 65px;
+    padding: 5px 0;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #10251c;
+    text-align: right;
+    font-size: clamp(25px, 3vw, 38px);
+    font-weight: 800;
+}
+
+/* KEYPAD */
+
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 9px;
+    width: 100%;
+}
+
+.calculator-buttons button {
+    min-width: 0;
+    min-height: 55px;
+    padding: 8px 4px;
+    border: 1px solid #35516d;
+    border-radius: 9px;
+    background: #263d58;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.calculator-buttons button:hover {
+    background: #087f9b;
+    transform: translateY(-2px);
+}
+
+.calculator-buttons button:active {
+    transform: scale(0.96);
+}
+
+.calculator-buttons .calc-special {
+    background: #155c75;
+    border-color: #2388a0;
+}
+
+.calculator-buttons .calc-equal {
+    background: #00a99d;
+    border-color: #38e2d2;
+    color: #ffffff;
+}
+
+.calculator-buttons .calc-clear {
+    background: #a83e50;
+    border-color: #d65b69;
+}
+ 
+/* CHARACTER AREA */
+
+.calc-character {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    text-align: center;
+}
+
+.calc-character-image {
+    display: block;
+    width: 100%;
+    max-width: 205px;
+    height: auto;
+    object-fit: contain;
+    animation: calc-character-bounce 2.2s ease-in-out infinite;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.16));
+}
+
+.calc-girl .calc-character-image {
+    animation-delay: 0.35s;
+}
+/* PROFESSIONAL ANIMATED HEAD SPEECH BUBBLES */
+
+.calc-head-bubble {
+    position: relative;
+    display: inline-block;
+    max-width: 150px;
+    padding: 9px 13px;
+    margin-bottom: 8px;
+    border: 1.5px solid #20c9c5;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffffff, #e5faff);
+    color: #12506b;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.13);
+    animation: head-bubble-float 2.5s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+.calc-head-bubble::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 13px;
+    height: 13px;
+    background: #e5faff;
+    border-right: 1.5px solid #20c9c5;
+    border-bottom: 1.5px solid #20c9c5;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.calc-girl .calc-head-bubble {
+    animation-delay: 0.6s;
+}
+
+@keyframes head-bubble-float {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-5px) scale(1.03);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .calc-head-bubble {
+        animation: none;
+    }
+}
+.calc-speech-bubble {
+    position: relative;
+    padding: 9px 13px;
+    border: 1px solid #8bd9e8;
+    border-radius: 13px;
+    background: #e9fbff;
+    color: #12506b;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* CHARACTER ANIMATION */
+
+@keyframes calc-character-bounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(2deg);
+    }
+}
+
+/* FOOTER WATERMARK */
+
+.calculator-footer {
+    margin-top: 18px;
+    padding-top: 13px;
+    border-top: 1px solid #34516a;
+    color: #91b3c9;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 900px) {
+    .calc-main-layout {
+      grid-template-columns: 180px minmax(0, 1fr) 200px;
+        gap: 10px;
+    }
+
+    .calc-character-image {
+        max-width: 170px;
+    }
+
+    .calculator-card {
+        padding: 6px;
+    }
+
+    .calculator-buttons {
+        gap: 3px;
+    }
+
+    .calculator-buttons button {
+        min-height: 25px;
+        font-size: 12px;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .calc-main-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .calculator-card {
+        grid-row: 1;
+        padding: 13px;
+    }
+
+    .calc-character {
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .calc-character-image {
+        width: 75px;
+        max-width: 75px;
+    }
+
+    .calc-speech-bubble {
+        font-size: 11px;
+    }
+
+    .calculator-buttons {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .calculator-buttons button {
+        min-height: 45px;
+        font-size: 12px;
+    }
+
+    .calc-mode-tabs button {
+        font-size: 10px;
+        padding: 10px 3px;
+    }
+
+    #calc-display {
+        font-size: 26px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .calc-character-image {
+        animation: none;
+    }
+
+    .calculator-buttons button {
+        transition: none;
+    }
+}
+#calc-memory-indicator {
+    color: #00a99d;
+    font-weight: 900;
+    font-size: 11px;
+    margin-left: auto;
+}
+/* SK CALC PRO - COMBINED OUTER CARD */
+
+.calc-combined-card {
+    width: 100%;
+    max-width: 1450px;
+    margin: 20px auto;
+    padding: 22px;
+    box-sizing: border-box;
+    background: linear-gradient(145deg, #101b2d, #172b43);
+    border: 1px solid #245477;
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+
 </style>
 </head>
 
@@ -570,16 +1001,18 @@ footer p {
 
 <!-- HERO IMAGE -->
 
-<section class="hero" aria-label="Engineering Learning Hub banner">
+<!-- HERO IMAGE -->
+<section class="hero" id="home" aria-label="Engineering Learning Hub banner">
     <h1 class="hero-title">
-        WELCOME TO MY<br>
-        ENGINEERING LEARNING HUB
-    </h1>
+    WELCOME TO MY ENGINEERING
+    <br>
+    LEARNING HUB
+</h1>
 </section>
 
 <!-- HEADER -->
 
-<header id="home">
+<header id="site-header">
     <div class="header-content">
 
         <div class="logo">
@@ -590,6 +1023,7 @@ footer p {
             <a href="#home">⌂ Home</a>
             <a href="#modules">▱ Modules</a>
             <a href="#lessons">▤ Lessons</a>
+            <a href="#quiz">🧠 Quiz</a>
             <a href="#tools">⚒ Tools</a>
             <a href="#projects">⚙ Projects</a>
             <a href="#communication">✉ Communication</a>
@@ -635,6 +1069,8 @@ footer p {
         </div>
     </a>
 
+    <div class="dashboard-feature-row">
+
     <a href="#projects" class="card purple projects">
         <div class="card-icon">⚙</div>
         <div>
@@ -642,6 +1078,16 @@ footer p {
             <p>Website building, publishing, QR generation and more.</p>
         </div>
     </a>
+
+    <a href="#quiz" class="card pink">
+        <div class="card-icon">🧠</div>
+        <div>
+            <h2>06. Interactive Quiz</h2>
+            <p>Test your knowledge with MCQs and instant results.</p>
+        </div>
+    </a>
+
+</div>
 
 </main>
 
@@ -672,6 +1118,33 @@ footer p {
     </div>
 
 </section>
+<!-- INTERACTIVE QUIZ -->
+<section class="section" id="quiz">
+
+    <div class="section-heading">
+        <h2>🧠 Interactive Quiz</h2>
+        <div class="heading-line"></div>
+    </div>
+
+    <div class="content-card">
+        <h3>Test Your Knowledge</h3>
+        <p>Choose a topic and challenge your understanding.</p>
+
+        <label for="quiz-topic">Select Quiz Topic:</label>
+        <select id="quiz-topic">
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="javascript">JavaScript</option>
+            <option value="computer">Computer Basics</option>
+            <option value="engineering">Engineering Technology</option>
+        </select>
+
+        <button type="button" class="primary-button" id="start-quiz">
+            Start Quiz
+        </button>
+    </div>
+
+</section>
 
 <!-- LEARNING OVERVIEW -->
 
@@ -697,6 +1170,7 @@ footer p {
     </div>
 
 </section>
+
 
 <!-- PRACTICAL LESSONS -->
 
@@ -807,8 +1281,167 @@ footer p {
         </div>
 
     </div>
+    
+</section>
+
+<!-- SK CALC PRO -->
+<section class="section" id="calculator">
+
+    <div class="section-heading">
+        <h2>SK CALC PRO</h2>
+        <div class="heading-line"></div>
+    </div>
+
+    <!-- COMMON OUTER CARD -->
+    <div class="calc-combined-card">
+
+        <div class="calc-main-layout">
+
+            <!-- LEFT CHARACTER -->
+            <div class="calc-character calc-boy">
+
+                <div class="calc-head-bubble boy-head-bubble">
+                    Let's Solve It! 🚀
+                </div>
+
+                <img
+                    src="calc-boy.png"
+                    alt="SK CALC PRO Boy Character"
+                    class="calc-character-image"
+                >
+
+                <div class="calc-speech-bubble" id="boy-dialogue">
+                    Ready?
+                </div>
+
+            </div>
+
+
+            <!-- MAIN CALCULATOR -->
+            <div class="calculator-card">
+
+                <!-- BRAND HEADER -->
+               <div class="calculator-topbar">
+
+    <div class="calculator-brand">
+        SK CALC PRO
+    </div>
+
+    <div class="calc-status">
+        PRO EDITION
+    </div>
+
+</div>
+
+                <!-- CALCULATOR MODE SELECTOR -->
+                <div class="calc-mode-tabs">
+
+                    <button
+                        type="button"
+                        class="active"
+                        data-mode="standard"
+                    >
+                        STANDARD
+                    </button>
+
+                    <button
+                        type="button"
+                        data-mode="scientific"
+                    >
+                        SCIENTIFIC
+                    </button>
+
+                    <button
+                        type="button"
+                        data-mode="programmer"
+                    >
+                        PROGRAMMER
+                    </button>
+
+                    <button
+                        type="button"
+                        data-mode="engineering"
+                    >
+                        ENGINEERING
+                    </button>
+
+                </div>
+
+
+                <!-- CALCULATOR DISPLAY -->
+                <div class="calc-display-panel">
+
+                    <div class="calc-display-info">
+
+                        <span id="calc-mode-label">
+                            STANDARD
+                        </span>
+
+                        <span id="calc-angle-label">
+                            DEG
+                        </span>
+
+                        <span id="calc-memory-indicator"></span>
+
+                    </div>
+
+                    <div id="calc-expression"></div>
+
+                    <input
+                        type="text"
+                        id="calc-display"
+                        value="0"
+                        readonly
+                        aria-label="Calculator display"
+                    >
+
+                </div>
+
+
+                <!-- CALCULATOR KEYPAD -->
+                <div
+                    class="calculator-buttons"
+                    id="calc-buttons"
+                >
+
+                    <!-- Buttons generated by JavaScript -->
+
+                </div>
+
+
+                <!-- CALCULATOR FOOTER -->
+                <div class="calculator-footer">
+                    SK ENGINEERING HUB
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT CHARACTER -->
+            <div class="calc-character calc-girl">
+
+                <div class="calc-head-bubble girl-head-bubble">
+                    Make Maths Easy! ✨
+                </div>
+
+                <img
+                    src="calc-girl.png"
+                    alt="SK CALC PRO Girl Character"
+                    class="calc-character-image"
+                >
+
+                <div class="calc-speech-bubble" id="girl-dialogue">
+                    Let's Go!
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
+<!-- END SK CALC PRO -->
 
 <!-- PROJECTS -->
 
@@ -1068,8 +1701,560 @@ async function loadCloudRecords() {
 }
 
 loadCloudRecords();
+ 
+ </script>
+<script src="quiz-data.js"></script>
+<script src="quiz-system.js"></script>
+<script>
+/* ==========================================
+   SK CALC PRO - CALCULATION ENGINE
+========================================== */
 
+(() => {
+    "use strict";
+
+    const display = document.getElementById("calc-display");
+    const expressionView = document.getElementById("calc-expression");
+    const buttonsArea = document.getElementById("calc-buttons");
+    const modeLabel = document.getElementById("calc-mode-label");
+    const angleLabel = document.getElementById("calc-angle-label");
+    const memoryIndicator = document.getElementById("calc-memory-indicator");
+    const modeTabs = document.querySelectorAll(".calc-mode-tabs button");
+
+    if (!display || !buttonsArea) return;
+
+    let mode = "standard";
+    let expression = "";
+    let answer = 0;
+    let memory = 0;
+    let degreeMode = true;
+    let history = [];
+
+    const categoryButtons = {
+        standard: [
+            ["MC", "mc"], ["MR", "mr"], ["M+", "mplus"], ["M-", "mminus"], ["HIST", "history"],
+            ["(", "("], [")", ")"], ["%", "%"], ["DEL", "del"], ["AC", "clear"],
+            ["7", "7"], ["8", "8"], ["9", "9"], ["÷", "/"], ["√", "sqrt("],
+            ["4", "4"], ["5", "5"], ["6", "6"], ["×", "*"], ["x²", "^2"],
+            ["1", "1"], ["2", "2"], ["3", "3"], ["−", "-"], ["Ans", "ans"],
+            ["0", "0"], [".", "."], ["00", "00"], ["+", "+"], ["=", "equal"]
+        ],
+
+        scientific: [
+            ["DEG/RAD", "angle"], ["sin", "sin("], ["cos", "cos("], ["tan", "tan("], ["π", "pi"],
+            ["sin⁻¹", "asin("], ["cos⁻¹", "acos("], ["tan⁻¹", "atan("], ["ln", "ln("], ["e", "e"],
+            ["sinh", "sinh("], ["cosh", "cosh("], ["tanh", "tanh("], ["log", "log("], ["10ˣ", "10^"],
+            ["x²", "^2"], ["x³", "^3"], ["xʸ", "^"], ["√", "sqrt("], ["∛", "cbrt("],
+            ["1/x", "reciprocal"], ["|x|", "abs("], ["n!", "factorial"], ["(", "("], [")", ")"],
+            ["7", "7"], ["8", "8"], ["9", "9"], ["DEL", "del"], ["AC", "clear"],
+            ["4", "4"], ["5", "5"], ["6", "6"], ["×", "*"], ["÷", "/"],
+            ["1", "1"], ["2", "2"], ["3", "3"], ["−", "-"], ["+", "+"],
+            ["0", "0"], [".", "."], ["Ans", "ans"], ["%", "%"], ["=", "equal"]
+        ],
+
+        programmer: [
+            ["BIN", "bin"], ["OCT", "oct"], ["DEC", "dec"], ["HEX", "hex"], ["AC", "clear"],
+            ["AND", "and"], ["OR", "or"], ["XOR", "xor"], ["NOT", "not"], ["DEL", "del"],
+            ["<<", "lshift"], [">>", "rshift"], ["7", "7"], ["8", "8"], ["9", "9"],
+            ["4", "4"], ["5", "5"], ["6", "6"], ["1", "1"], ["2", "2"],
+            ["3", "3"], ["0", "0"], ["A", "A"], ["B", "B"], ["C", "C"],
+            ["D", "D"], ["E", "E"], ["F", "F"], ["(", "("], [")", ")"],
+            ["=", "equal"]
+        ],
+
+        engineering: [
+            ["UNIT", "unit"], ["PREFIX", "prefix"], ["MEAN", "mean"], ["STD", "std"], ["VAR", "variance"],
+            ["MATRIX", "matrix"], ["VECTOR", "vector"], ["LINEAR", "linear"], ["QUADRATIC", "quadratic"], ["HIST", "history"],
+            ["7", "7"], ["8", "8"], ["9", "9"], ["÷", "/"], ["AC", "clear"],
+            ["4", "4"], ["5", "5"], ["6", "6"], ["×", "*"], ["DEL", "del"],
+            ["1", "1"], ["2", "2"], ["3", "3"], ["−", "-"], ["Ans", "ans"],
+            ["0", "0"], [".", "."], ["(", "("], [")", ")"], ["=", "equal"]
+        ]
+    };
+
+    function renderButtons() {
+        buttonsArea.innerHTML = "";
+
+        categoryButtons[mode].forEach(([label, value]) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = label;
+
+            if (["clear", "del"].includes(value)) {
+                button.classList.add("calc-clear");
+            }
+
+            if (["equal"].includes(value)) {
+                button.classList.add("calc-equal");
+            }
+
+            if (!["clear", "del", "equal"].includes(value)) {
+                button.classList.add("calc-special");
+            }
+
+            button.addEventListener("click", () => handleButton(value));
+            buttonsArea.appendChild(button);
+        });
+
+        modeLabel.textContent = mode.toUpperCase();
+       angleLabel.textContent =
+    mode === "scientific"
+        ? (degreeMode ? "DEG" : "RAD")
+        : mode === "programmer"
+            ? "DEC"
+            : mode === "engineering"
+                ? "SI"
+                : "STD";
+        updateDisplay();
+    }
+
+    function updateDisplay() {
+        display.value = expression || "0";
+        expressionView.textContent = expression;
+    }
+    function updateMemoryIndicator() {
+    if (!memoryIndicator) return;
+
+    memoryIndicator.textContent =
+        memory !== 0 ? "M " + memory : "";
+}
+
+    function insert(value) {
+        expression += value;
+        updateDisplay();
+    }
+
+    function factorial(n) {
+        if (!Number.isInteger(n) || n < 0 || n > 170) {
+            throw new Error("Factorial range: 0 to 170");
+        }
+
+        let result = 1;
+        for (let i = 2; i <= n; i++) result *= i;
+        return result;
+    }
+
+    function toRadians(value) {
+        return degreeMode ? value * Math.PI / 180 : value;
+    }
+
+    function toDegrees(value) {
+        return value * 180 / Math.PI;
+    }
+
+    function evaluateMath(source) {
+        let s = source;
+
+        s = s.replace(/π/g, "Math.PI");
+        s = s.replace(/\bpi\b/g, "Math.PI");
+        s = s.replace(/\be\b/g, "Math.E");
+        s = s.replace(/×/g, "*").replace(/÷/g, "/");
+
+        s = s.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
+        s = s.replace(/\^/g, "**");
+
+        const trig = {
+    sin: "Math.sin",
+    cos: "Math.cos",
+    tan: "Math.tan",
+    asin: "Math.asin",
+    acos: "Math.acos",
+    atan: "Math.atan",
+    sinh: "Math.sinh",
+    cosh: "Math.cosh",
+    tanh: "Math.tanh",
+    sqrt: "Math.sqrt",
+    cbrt: "Math.cbrt",
+    abs: "Math.abs",
+    ln: "Math.log",
+    log10: "Math.log10",
+    log: "Math.log10"
+};
+
+s = s.replace(
+    /\b(log10|sin|cos|tan|asin|acos|atan|sinh|cosh|tanh|sqrt|cbrt|abs|ln|log)\(/g,
+    (match, name) => trig[name] + "("
+);
+
+        const factorialFunction = factorial;
+        const result = Function(
+            "factorial",
+            '"use strict"; return (' + s + ');'
+        )(factorialFunction);
+
+        if (typeof result !== "number" || !Number.isFinite(result)) {
+            throw new Error("Math error");
+        }
+
+        return Number(result.toPrecision(12));
+    }
+
+    function calculate() {
+        try {
+            const original = expression;
+            let finalExpression = expression;
+
+const openBrackets = (finalExpression.match(/\(/g) || []).length;
+const closeBrackets = (finalExpression.match(/\)/g) || []).length;
+
+if (openBrackets > closeBrackets) {
+    finalExpression += ")".repeat(openBrackets - closeBrackets);
+}
+
+const result = evaluateMath(finalExpression);
+
+            history.unshift({
+                calculation: original,
+                result: result
+            });
+
+            if (history.length > 100) history.pop();
+
+            answer = result;
+            expression = String(result);
+            updateDisplay();
+
+        } catch (error) {
+            display.value = "Math Error";
+            expression = "";
+            expressionView.textContent = error.message;
+        }
+    }
+
+    function getProgrammerNumber() {
+        const value = expression.trim() || "0";
+
+        let result;
+
+        if (/^0b[01]+$/i.test(value)) {
+            result = parseInt(value.slice(2), 2);
+        } else if (/^0o[0-7]+$/i.test(value)) {
+            result = parseInt(value.slice(2), 8);
+        } else if (/^0x[0-9a-f]+$/i.test(value)) {
+            result = parseInt(value.slice(2), 16);
+        } else {
+            result = Number(value);
+        }
+
+        if (!Number.isSafeInteger(result)) {
+            throw new Error("Enter a valid integer");
+        }
+
+        return result;
+    }
+
+    function programmerResult(operation) {
+        const n = getProgrammerNumber();
+
+        if (operation === "bin") expression = "BIN: " + n.toString(2);
+        if (operation === "oct") expression = "OCT: " + n.toString(8);
+        if (operation === "dec") expression = "DEC: " + n.toString(10);
+        if (operation === "hex") expression = "HEX: " + n.toString(16).toUpperCase();
+
+        if (operation === "not") expression = String(~n);
+        if (operation === "lshift") expression = String(n << 1);
+        if (operation === "rshift") expression = String(n >> 1);
+
+        updateDisplay();
+    }
+
+    function showHistory() {
+        if (!history.length) {
+            alert("No calculation history yet.");
+            return;
+        }
+
+        alert(
+            "CALCULATION HISTORY\n\n" +
+            history.slice(0, 15)
+                .map(item => item.calculation + " = " + item.result)
+                .join("\n")
+        );
+    }
+
+    function engineeringInput(message) {
+        const value = prompt(message);
+        if (value === null) return null;
+        return value.trim();
+    }
+
+    function engineeringAction(action) {
+        try {
+            if (action === "mean" || action === "std" || action === "variance") {
+                const input = engineeringInput("Enter numbers separated by commas:");
+                if (!input) return;
+
+                const nums = input.split(",").map(Number);
+
+                if (!nums.length || nums.some(n => !Number.isFinite(n))) {
+                    throw new Error("Invalid numbers");
+                }
+
+                const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+                const variance = nums.reduce((sum, n) => sum + (n - mean) ** 2, 0) / nums.length;
+                const standardDeviation = Math.sqrt(variance);
+
+                const result = action === "mean" ? mean :
+                    action === "std" ? standardDeviation : variance;
+
+                expression = String(Number(result.toPrecision(12)));
+            }
+
+            if (action === "unit") {
+                const input = engineeringInput(
+                    "Unit conversion:\n1. km to m\n2. m to cm\n3. kg to g\n4. hour to seconds\n5. Celsius to Fahrenheit\n\nEnter 1-5:"
+                );
+
+                if (!input) return;
+
+                const value = Number(engineeringInput("Enter value:"));
+                if (!Number.isFinite(value)) throw new Error("Invalid value");
+
+                const conversions = {
+                    "1": value * 1000,
+                    "2": value * 100,
+                    "3": value * 1000,
+                    "4": value * 3600,
+                    "5": value * 9 / 5 + 32
+                };
+
+                if (!(input in conversions)) throw new Error("Invalid conversion");
+
+                expression = String(conversions[input]);
+            }
+
+            if (action === "prefix") {
+                const input = engineeringInput(
+                    "SI prefix:\n1. kilo\n2. mega\n3. giga\n4. milli\n5. micro\n6. nano"
+                );
+
+                const factors = {
+                    "1": 1e3,
+                    "2": 1e6,
+                    "3": 1e9,
+                    "4": 1e-3,
+                    "5": 1e-6,
+                    "6": 1e-9
+                };
+
+                if (!input || !(input in factors)) throw new Error("Invalid prefix");
+
+                const value = Number(engineeringInput("Enter value:"));
+                if (!Number.isFinite(value)) throw new Error("Invalid value");
+
+                expression = String(value * factors[input]);
+            }
+
+            if (action === "linear") {
+                const a = Number(engineeringInput("Enter coefficient a:"));
+                const b = Number(engineeringInput("Enter coefficient b:"));
+
+                if (!Number.isFinite(a) || !Number.isFinite(b) || a === 0) {
+                    throw new Error("Invalid coefficients");
+                }
+
+                expression = "x = " + String(-b / a);
+            }
+
+            if (action === "quadratic") {
+                const a = Number(engineeringInput("Enter a:"));
+                const b = Number(engineeringInput("Enter b:"));
+                const c = Number(engineeringInput("Enter c:"));
+
+                if (![a, b, c].every(Number.isFinite) || a === 0) {
+                    throw new Error("Invalid coefficients");
+                }
+
+                const d = b * b - 4 * a * c;
+
+                if (d < 0) {
+                    expression = "Complex roots";
+                } else {
+                    const x1 = (-b + Math.sqrt(d)) / (2 * a);
+                    const x2 = (-b - Math.sqrt(d)) / (2 * a);
+                    expression = "x1=" + x1 + " ; x2=" + x2;
+                }
+            }
+
+            if (action === "vector") {
+                const a = engineeringInput("Vector A: enter x,y,z");
+                const b = engineeringInput("Vector B: enter x,y,z");
+
+                if (!a || !b) return;
+
+                const A = a.split(",").map(Number);
+                const B = b.split(",").map(Number);
+
+                if (A.length !== 3 || B.length !== 3 ||
+                    [...A, ...B].some(n => !Number.isFinite(n))) {
+                    throw new Error("Enter six valid vector components");
+                }
+
+                const dot = A.reduce((sum, n, i) => sum + n * B[i], 0);
+                expression = "Dot product = " + dot;
+            }
+
+            if (action === "matrix") {
+                const a = engineeringInput("Matrix A (2x2): enter a,b,c,d");
+                const b = engineeringInput("Matrix B (2x2): enter e,f,g,h");
+
+                if (!a || !b) return;
+
+                const A = a.split(",").map(Number);
+                const B = b.split(",").map(Number);
+
+                if (A.length !== 4 || B.length !== 4 ||
+                    [...A, ...B].some(n => !Number.isFinite(n))) {
+                    throw new Error("Enter eight valid numbers");
+                }
+
+                const C = [
+                    A[0] * B[0] + A[1] * B[2],
+                    A[0] * B[1] + A[1] * B[3],
+                    A[2] * B[0] + A[3] * B[2],
+                    A[2] * B[1] + A[3] * B[3]
+                ];
+
+                expression = "Result: " + C.join(", ");
+            }
+
+            updateDisplay();
+
+        } catch (error) {
+            display.value = "Math Error";
+            expression = "";
+            expressionView.textContent = error.message;
+        }
+    }
+
+    function handleButton(value) {
+        if (value === "clear") {
+            expression = "";
+            updateDisplay();
+            return;
+        }
+
+        if (value === "del") {
+            expression = expression.slice(0, -1);
+            updateDisplay();
+            return;
+        }
+
+        if (value === "equal") {
+            calculate();
+            return;
+        }
+
+        if (value === "angle") {
+            degreeMode = !degreeMode;
+            angleLabel.textContent = degreeMode ? "DEG" : "RAD";
+            return;
+        }
+
+        if (value === "ans") {
+            insert(String(answer));
+            return;
+        }
+
+        if (value === "reciprocal") {
+            insert("1/(");
+            return;
+        }
+
+        if (value === "factorial") {
+            insert("!");
+            return;
+        }
+
+        if (value === "history") {
+            showHistory();
+            return;
+        }
+if (value === "mc") {
+    memory = 0;
+    updateMemoryIndicator();
+    return;
+}
+
+if (value === "mr") {
+    insert(String(memory));
+    return;
+}
+
+if (value === "mplus") {
+    memory += Number(expression || 0);
+    updateMemoryIndicator();
+    return;
+}
+
+if (value === "mminus") {
+    memory -= Number(expression || 0);
+    updateMemoryIndicator();
+    return;
+}
+
+        if (["bin", "oct", "dec", "hex", "not", "lshift", "rshift"].includes(value)) {
+            try {
+                programmerResult(value);
+            } catch (error) {
+                display.value = "Math Error";
+            }
+            return;
+        }
+
+        if (["and", "or", "xor"].includes(value)) {
+            const first = getProgrammerNumber();
+            const second = Number(engineeringInput("Enter second integer:"));
+
+            if (!Number.isSafeInteger(second)) {
+                display.value = "Invalid number";
+                return;
+            }
+
+            const result = value === "and" ? first & second :
+                value === "or" ? first | second : first ^ second;
+
+            expression = String(result);
+            updateDisplay();
+            return;
+        }
+
+        if (["unit", "prefix", "mean", "std", "variance",
+             "matrix", "vector", "linear", "quadratic"].includes(value)) {
+            engineeringAction(value);
+            return;
+        }
+
+        insert(value);
+    }
+
+    modeTabs.forEach(button => {
+        button.addEventListener("click", () => {
+            mode = button.dataset.mode;
+
+            modeTabs.forEach(tab => tab.classList.remove("active"));
+            button.classList.add("active");
+
+            expression = "";
+            renderButtons();
+        });
+    });
+
+    // Initial calculator setup
+    renderButtons();
+
+    // Welcome dialogue
+    const boy = document.getElementById("boy-dialogue");
+    const girl = document.getElementById("girl-dialogue");
+
+    if (boy && girl) {
+        boy.textContent = "Ready?";
+        girl.textContent = "Let's Go!";
+    }
+
+    console.log("SK CALC PRO initialized.");
+
+})();
 </script>
-
 </body>
 </html>
