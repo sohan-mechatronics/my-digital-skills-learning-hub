@@ -24,30 +24,29 @@
     }
 
     const categoryNames = {
-    html: "HTML",
-    css: "CSS",
-    javascript: "JavaScript",
-    computer: "Computer Basics",
-    engineering: "Engineering Technology",
-    electronics: "Electronics",
-    python: "Python Programming",
-    c_programming: "C Programming",
-    mechanical: "Mechanical Engineering",
-    mechatronics: "Mechatronics Engineering",
-    interview_preparation: "Interview Preparation",
-    industrial_automation: "Industrial Automation & PLC-SCADA",
-    robotics: "Robotics Engineering",
-    ai_ml: "AI & Machine Learning",
-    embedded_iot: "Embedded Systems & IoT",
-    power_electronics: "Power Electronics & Motor Drives",
-    control_systems: "Control Systems Engineering",
-    signals_systems: "Signals and Systems",
-    industrial_instrumentation: "Industrial Instrumentation & Process Control",
-    cad_cam_manufacturing: "CAD, CAM & Manufacturing Technology",
-    drone_uav: "Drone & UAV Technology",
-    engineering_math: "Engineering Mathematics",
-    english: "English Language & Communication Skills"
-
+        html: "HTML",
+        css: "CSS",
+        javascript: "JavaScript",
+        computer: "Computer Basics",
+        engineering: "Engineering Technology",
+        electronics: "Electronics",
+        python: "Python Programming",
+        c_programming: "C Programming",
+        mechanical: "Mechanical Engineering",
+        mechatronics: "Mechatronics Engineering",
+        interview_preparation: "Interview Preparation",
+        industrial_automation: "Industrial Automation & PLC-SCADA",
+        robotics: "Robotics Engineering",
+        ai_ml: "AI & Machine Learning",
+        embedded_iot: "Embedded Systems & IoT",
+        power_electronics: "Power Electronics & Motor Drives",
+        control_systems: "Control Systems Engineering",
+        signals_systems: "Signals and Systems",
+        industrial_instrumentation: "Industrial Instrumentation & Process Control",
+        cad_cam_manufacturing: "CAD, CAM & Manufacturing Technology",
+        drone_uav: "Drone & UAV Technology",
+        engineering_math: "Engineering Mathematics",
+        english: "English Language & Communication Skills"
     };
 
     function shuffle(array) {
@@ -71,30 +70,30 @@
             <label for="quiz-topic">Select Category:</label>
 
             <select id="quiz-topic">
-    <option value="html">HTML</option>
-    <option value="css">CSS</option>
-    <option value="javascript">JavaScript</option>
-    <option value="computer">Computer Basics</option>
-    <option value="engineering">Engineering Technology</option>
-    <option value="electronics">Electronics</option>
-    <option value="python">Python Programming</option>
-    <option value="c_programming">C Programming</option>
-    <option value="mechanical">Mechanical Engineering</option>
-    <option value="mechatronics">Mechatronics Engineering</option>
-    <option value="interview_preparation">Interview Preparation</option>
-    <option value="industrial_automation">Industrial Automation & PLC-SCADA</option>
-    <option value="robotics">Robotics Engineering</option>
-    <option value="ai_ml">AI & Machine Learning</option>
-    <option value="embedded_iot">Embedded Systems & IoT</option>
-    <option value="power_electronics">Power Electronics & Motor Drives</option>
-    <option value="control_systems">Control Systems Engineering</option>
-    <option value="signals_systems">Signals and Systems</option>
-    <option value="industrial_instrumentation">Industrial Instrumentation & Process Control</option>
-    <option value="cad_cam_manufacturing">CAD, CAM & Manufacturing Technology</option>
-    <option value="drone_uav">Drone & UAV Technology</option>
-    <option value="engineering_math">Engineering Mathematics</option>
-    <option value="english">English Language & Communication Skills</option>
-</select>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="javascript">JavaScript</option>
+                <option value="computer">Computer Basics</option>
+                <option value="engineering">Engineering Technology</option>
+                <option value="electronics">Electronics</option>
+                <option value="python">Python Programming</option>
+                <option value="c_programming">C Programming</option>
+                <option value="mechanical">Mechanical Engineering</option>
+                <option value="mechatronics">Mechatronics Engineering</option>
+                <option value="interview_preparation">Interview Preparation</option>
+                <option value="industrial_automation">Industrial Automation & PLC-SCADA</option>
+                <option value="robotics">Robotics Engineering</option>
+                <option value="ai_ml">AI & Machine Learning</option>
+                <option value="embedded_iot">Embedded Systems & IoT</option>
+                <option value="power_electronics">Power Electronics & Motor Drives</option>
+                <option value="control_systems">Control Systems Engineering</option>
+                <option value="signals_systems">Signals and Systems</option>
+                <option value="industrial_instrumentation">Industrial Instrumentation & Process Control</option>
+                <option value="cad_cam_manufacturing">CAD, CAM & Manufacturing Technology</option>
+                <option value="drone_uav">Drone & UAV Technology</option>
+                <option value="engineering_math">Engineering Mathematics</option>
+                <option value="english">English Language & Communication Skills</option>
+            </select>
 
             <p id="quiz-bank-status"></p>
 
@@ -120,7 +119,6 @@
 
         document.getElementById("start-quiz")
             .addEventListener("click", function () {
-
                 startCategory(select.value);
             });
     }
@@ -174,14 +172,17 @@
 
             <h3>${item.question}</h3>
 
-            <div id="quiz-options">
+            <div id="quiz-options" class="quiz-options-list">
 
                 ${item.options.map((option, index) => `
                     <button type="button"
                         class="primary-button quiz-option"
                         data-index="${index}">
-                        ${String.fromCharCode(65 + index)}.
-                        ${option}
+                        <span class="option-label">
+                            ${String.fromCharCode(65 + index)}.
+                        </span>
+
+                        <span class="option-text">${option}</span>
                     </button>
                 `).join("")}
 
@@ -196,7 +197,6 @@
                 Next Question
             </button>
         `;
-
         document.querySelectorAll(".quiz-option")
             .forEach(button => {
 
@@ -216,7 +216,8 @@
                         selected: selected,
                         correctAnswer: item.answer,
                         isCorrect: correct,
-                        options: item.options
+                        options: item.options,
+                        explanation: item.explanation || "Explanation not available."
                     };
 
                     document.querySelectorAll(".quiz-option")
@@ -227,10 +228,13 @@
                     const feedback =
                         document.getElementById("quiz-feedback");
 
-                    feedback.textContent = correct
-                        ? "Correct! Well done."
-                        : "Incorrect! Correct answer: " +
-                          item.options[item.answer];
+                    feedback.textContent =
+                        (correct
+                            ? "Correct! Well done."
+                            : "Incorrect! Correct answer: " +
+                              item.options[item.answer]) +
+                        " | Explanation: " +
+                        (item.explanation || "Explanation not available.");
 
                     document.getElementById("next-question").disabled = false;
                 });
@@ -248,6 +252,7 @@
                 }
             });
     }
+
     function showResult() {
 
         const total = currentRound.length;
@@ -321,6 +326,11 @@
 
                     <p>
                         ${answer.isCorrect ? "Correct" : "Incorrect"}
+                    </p>
+
+                    <p>
+                        <strong>Explanation:</strong>
+                        ${answer.explanation || "Explanation not available."}
                     </p>
 
                 </div>
