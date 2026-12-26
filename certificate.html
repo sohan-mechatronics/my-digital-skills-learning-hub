@@ -169,21 +169,29 @@ body {
     text-transform: none;
 }
 
-/* DESCRIPTION - EXACT REQUIRED WORDING */
+/* CERTIFICATE DESCRIPTION */
 
 .description {
-    margin: 12px 0 5px;
-    font-size: 19px;
-    line-height: 1.7;
+    margin: 15px auto;
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: center;
     color: #526477;
+    font-weight: 600;
 }
 
 .description strong {
     display: inline;
-    font-size: 19px;
-    font-weight: bold;
+    font-size: 16px;
     color: #173b68;
-    text-transform: none;
+    font-weight: bold;
+}
+
+.description-separator {
+    color: #c49a35;
+    font-weight: bold;
+    padding: 0 5px;
 }
 
 /* SCORE, ACCURACY AND QUIZ ROUND */
@@ -238,10 +246,11 @@ body {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 15px;
     font-weight: bold;
+    color: #173b68;
     text-align: left;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #526477;
 }
-
-/* HUB NAME - BOTTOM RIGHT */
 
 .signature {
     text-align: center;
@@ -252,9 +261,10 @@ body {
 .signature-line {
     display: inline-block;
     width: 190px;
-    border-top: 2px solid #526477;
-    padding-top: 8px;
-
+    padding-top: 0;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #526477;
+    border-top: none;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 15px;
 }
@@ -389,14 +399,14 @@ button:disabled {
         bottom: 20px;
     }
 
-    .issue-date {
-        font-size: 11px;
-    }
+   .issue-date {
+    font-size: 11px;
+}
 
-    .signature-line {
-        width: 125px;
-        font-size: 11px;
-    }
+.signature-line {
+    width: 125px;
+    font-size: 11px;
+}
 }
 </style>
 </head>
@@ -440,12 +450,14 @@ button:disabled {
 
         <!-- DESCRIPTION -->
 
-        <p class="description">
-            For successfully completing the online assessment in
-            <strong id="quizCategory">Quiz Category</strong>.
-            <br>
-            This certificate recognises the learner's assessment performance.
-        </p>
+       <p class="description">
+    FOR SUCCESSFULLY COMPLETING THE ONLINE ASSESSMENT IN
+    <strong id="quizCategory">HTML</strong>
+    <span class="description-separator"> | </span>
+    THIS CERTIFICATE RECOGNISES
+    <br>
+    PERFORMANCE
+</p>
 
         <!-- QUIZ DETAILS -->
 
