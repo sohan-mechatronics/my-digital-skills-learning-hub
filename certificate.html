@@ -393,7 +393,7 @@ async function downloadCertificatePDF() {
     const certificate = document.querySelector(".certificate");
 
     const options = {
-        margin: [8, 8, 8, 8],
+        margin: 0,
         filename: "SK-Engineering-Hub-Certificate.pdf",
 
         image: {
@@ -419,6 +419,30 @@ async function downloadCertificatePDF() {
     await html2pdf()
         .set(options)
         .from(certificate)
+        .toPdf()
+        .get("pdf")
+        .then(function (pdf) {
+
+            const pageWidth = pdf.internal.pageSize.getWidth();
+            const pageHeight = pdf.internal.pageSize.getHeight();
+
+            const imageWidth = 281;
+            const imageHeight = 190;
+
+            const x = (pageWidth - imageWidth) / 2;
+            const y = (pageHeight - imageHeight) / 2;
+
+            pdf.deletePage(1);
+            pdf.addPage("a4", "landscape");
+            pdf.addImage(
+                certificate,
+                "JPEG",
+                x,
+                y,
+                imageWidth,
+                imageHeight
+            );
+        })
         .save();
 }
 </script>
