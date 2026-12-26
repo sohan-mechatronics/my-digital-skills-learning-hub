@@ -19,28 +19,64 @@
             padding: 25px;
         }
 
-        .result-container {
-            max-width: 1050px;
-            margin: 30px auto;
-        }
+     .result-container {
+    width: calc(100% - 40px);
+    max-width: 1280px;
+    margin: 30px auto;
+}
 
-        .result-header {
-            background: #101d30;
-            color: white;
-            padding: 25px;
-            border-radius: 14px;
-            text-align: center;
-            border-bottom: 4px solid #16b8cf;
-        }
+.result-header {
+    position: relative;
+    background: #101d30;
+    color: white;
+    padding: 42px 25px 28px;
+    border-radius: 14px;
+    text-align: center;
+    border-bottom: 4px solid #16b8cf;
+    box-sizing: border-box;
+}
 
-        .result-header h1 {
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
+/* SK ENGINEERING HUB - TOP LEFT */
+.result-header p:first-of-type {
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    margin: 0;
+    color: #b9d8e8;
+    font-family: Calibri, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
 
-        .result-header p {
-            color: #b9d8e8;
-        }
+/* MAIN REPORT HEADING */
+.result-header h1 {
+    margin: 12px 0 12px;
+    font-family: Calibri, sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* CATEGORY INFORMATION */
+.result-header #result-category {
+    margin: 0 0 7px;
+    color: #b9d8e8;
+    font-family: Calibri, sans-serif;
+    font-size: 13px;
+}
+
+/* STUDENT NAME */
+.result-header #result-student {
+    margin: 0;
+    color: #ffffff;
+    font-family: Calibri, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
 
         .result-summary {
             display: grid;
