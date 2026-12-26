@@ -18,6 +18,8 @@ body {
     color: #172b4d;
 }
 
+/* OUTER CERTIFICATE BORDER - UNCHANGED */
+
 .certificate {
     position: relative;
     width: 100%;
@@ -31,7 +33,6 @@ body {
     box-shadow: 0 8px 28px rgba(20, 43, 72, 0.15);
 }
 
-/* Elegant gold inner frame */
 .certificate::before {
     content: "";
     position: absolute;
@@ -40,7 +41,6 @@ body {
     pointer-events: none;
 }
 
-/* Fine navy accent frame */
 .certificate::after {
     content: "";
     position: absolute;
@@ -49,17 +49,15 @@ body {
     pointer-events: none;
 }
 
+/* INNER FRAME */
+
 .inner-border {
     position: relative;
     z-index: 1;
     min-height: 660px;
-    padding: 45px 35px;
+    padding: 35px 35px 90px;
     border: 1px solid #d9c58e;
-    background: #fff;
-}
-
-/* Geometric gold corner accents */
-.inner-border {
+    background-color: #fff;
     background-image:
         linear-gradient(#c49a35, #c49a35),
         linear-gradient(#c49a35, #c49a35),
@@ -73,54 +71,106 @@ body {
         bottom right, bottom right;
     background-repeat: no-repeat;
 }
+
+/* GOLD DECORATIVE DIVIDER */
+
+.gold-divider {
+    width: 60%;
+    height: 3px;
+    margin: 12px auto 16px;
+    background: #c49a35;
+    position: relative;
+}
+
+.gold-divider::after {
+    content: "◆";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #c49a35;
+    background: white;
+    padding: 0 12px;
+    font-size: 19px;
+}
+
+/* MAIN HEADING */
+
 .certificate-title {
-    margin: 35px 0 20px;
-    font-family: Calibri, Arial, sans-serif;
-    font-size: 38px;
-    font-weight: 700;
+    margin: 18px 0 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 43px;
+    font-weight: bold;
     color: #173b68;
     text-align: center;
     white-space: nowrap;
     letter-spacing: 1px;
 }
+
+/* PRESENTED TEXT */
+
 .presented {
-    margin-top: 35px;
-    font-size: 17px;
+    margin: 15px 0 8px;
+    font-size: 20px;
+    color: #526477;
 }
+
+/* STUDENT NAME */
 
 .student-name {
-    margin: 18px 0;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #c49a35;
     display: inline-block;
     min-width: 400px;
-    font-size: 36px;
-    font-weight: bold;
+    margin: 8px 0 12px;
+    padding: 0 15px 8px;
+    border-bottom: 2px solid #526477;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 43px;
+    font-style: italic;
+    font-weight: normal;
     color: #173b68;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
+/* RECOGNITION TEXT */
+
 .description {
-    font-size: 17px;
-    line-height: 1.7;
+    margin: 12px 0 5px;
+    font-size: 19px;
+    line-height: 1.5;
+    color: #526477;
 }
+
+.description strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 31px;
+    font-weight: bold;
+    color: #173b68;
+    text-transform: capitalize;
+}
+
+/* CATEGORY UNDERLINE */
+
+.category-underline {
+    width: 65%;
+    height: 2px;
+    margin: 8px auto 15px;
+    background: #526477;
+}
+
+/* SCORE DETAILS */
 
 .details {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 35px;
-    margin: 35px 0;
+    align-items: center;
+    gap: 65px;
+    margin: 18px auto 10px;
 }
 
 .detail {
-    min-width: 150px;
-}
-.detail strong {
-    display: block;
-    color: #173b68;
-    font-size: 21px;
-    margin-top: 8px;
+    min-width: 135px;
+    text-align: center;
 }
 
 .detail span {
@@ -129,20 +179,59 @@ body {
     font-size: 13px;
     font-weight: bold;
     text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.detail strong {
+    display: block;
+    color: #173b68;
+    font-size: 23px;
+    margin-top: 5px;
+}
+
+/* CENTRAL SK SEAL */
+
+.seal {
+    width: 76px;
+    height: 76px;
+    margin: 15px auto 0;
+    border-radius: 50%;
+    background: #173b68;
+    border: 3px solid #c49a35;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+/* DATE AND CERTIFICATE ID */
+
+.issue-date {
+    position: absolute;
+    bottom: 53px;
+    left: 35px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: bold;
+    color: #173b68;
+    text-align: left;
+    z-index: 10;
 }
 
 .certificate-id {
     position: absolute;
-    bottom: 35px;
+    bottom: 25px;
     left: 35px;
-    font-family: Calibri, Arial, sans-serif;
-    font-size: 12px;
+    font-size: 11px;
     color: #173b68;
     text-align: left;
     z-index: 10;
-    display: block;
-    visibility: visible;
 }
+
+/* SIGNATURE */
 
 .signature {
     position: absolute;
@@ -150,16 +239,21 @@ body {
     right: 35px;
     margin: 0;
     padding: 0;
-    text-align: right;
+    text-align: center;
     color: #173b68;
     font-weight: bold;
 }
+
 .signature-line {
     display: inline-block;
-    width: 180px;
-    border-top: 2px solid #c49a35;
+    width: 190px;
+    border-top: 2px solid #526477;
     padding-top: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
 }
+
+/* DOWNLOAD BUTTON */
 
 .actions {
     text-align: center;
@@ -175,6 +269,13 @@ button {
     font-size: 16px;
     cursor: pointer;
 }
+
+button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* PRINT LAYOUT */
 
 @media print {
     @page {
@@ -206,18 +307,63 @@ button {
         display: none;
     }
 }
-.issue-date {
-    position: absolute;
-    top: 35px;
-    left: 35px;
-    font-family: Calibri, Arial, sans-serif;
-    font-size: 13px;
-    font-weight: bold;
-    color: #173b68;
-    text-align: left;
-    z-index: 10;
-    display: block;
-    visibility: visible;
+
+/* SMALL SCREEN PREVIEW */
+
+@media screen and (max-width: 700px) {
+    body {
+        padding: 8px;
+    }
+
+    .certificate {
+        padding: 18px;
+        min-height: 650px;
+    }
+
+    .inner-border {
+        padding: 35px 12px 100px;
+        min-height: 590px;
+    }
+
+    .certificate-title {
+        font-size: 27px;
+        white-space: normal;
+    }
+
+    .student-name {
+        min-width: 0;
+        width: 90%;
+        font-size: 31px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .description strong {
+        font-size: 24px;
+    }
+
+    .details {
+        gap: 12px;
+    }
+
+    .detail {
+        min-width: 75px;
+    }
+
+    .detail strong {
+        font-size: 18px;
+    }
+
+    .issue-date,
+    .certificate-id {
+        left: 15px;
+    }
+
+    .signature {
+        right: 15px;
+    }
 }
 </style>
 </head>
@@ -226,14 +372,12 @@ button {
 
 <div class="certificate">
     <div class="inner-border">
-        <div class="issue-date">
-    DATE OF ISSUE: <span id="date">--</span>
-</div>
 
         <h1 class="certificate-title">
-    CERTIFICATE OF ACHIEVEMENT
-</h1>
+            CERTIFICATE OF ACHIEVEMENT
+        </h1>
 
+        <div class="gold-divider"></div>
 
         <p class="presented">
             This certificate is proudly presented to
@@ -243,12 +387,14 @@ button {
             STUDENT NAME
         </div>
 
+        <div class="gold-divider"></div>
+
         <p class="description">
-            For successfully completing the online assessment in
-            <strong id="quizCategory">Quiz Category</strong>.
-            <br>
-            This certificate recognises the learner's assessment performance.
+            In recognition of successful achievement in
+            <strong id="quizCategory">Quiz Category</strong>
         </p>
+
+        <div class="category-underline"></div>
 
         <div class="details">
 
@@ -263,10 +409,18 @@ button {
             </div>
 
             <div class="detail">
-    <span>QUIZ ROUND</span>
-    <strong id="roundNumber">Round 1</strong>
-</div>
+                <span>Quiz Round</span>
+                <strong id="roundNumber">Round 1</strong>
+            </div>
 
+        </div>
+
+        <div class="seal">
+            SK
+        </div>
+
+        <div class="issue-date">
+            DATE OF ISSUE: <span id="date">--</span>
         </div>
 
         <div class="certificate-id">
@@ -281,12 +435,14 @@ button {
 
     </div>
 </div>
+
 <div class="actions">
     <button onclick="downloadCertificatePDF()">
         Download Certificate PDF
     </button>
-
 </div>
+
+<!-- EXISTING QUIZ DATA AND SUPABASE LOGIC -->
 
 <script>
 (function () {
@@ -334,6 +490,7 @@ button {
     const SUPABASE_URL =
         "https://cvwvrlkiqquzbxrenspm.supabase.co";
 
+    // Keep your existing actual publishable key here.
     const SUPABASE_KEY =
         "PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE";
 
@@ -387,11 +544,13 @@ button {
 })();
 </script>
 
+<!-- PDF LIBRARIES -->
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
+<!-- PDF DOWNLOAD FUNCTION -->
 
-<!-- Download Function -->
 <script>
 async function downloadCertificatePDF() {
 
@@ -445,20 +604,12 @@ async function downloadCertificatePDF() {
                     issueDate.style.display = "block";
                     issueDate.style.visibility = "visible";
                     issueDate.style.opacity = "1";
-                    issueDate.style.position = "absolute";
-                    issueDate.style.top = "35px";
-                    issueDate.style.left = "35px";
-                    issueDate.style.zIndex = "20";
                 }
 
                 if (certificateId) {
                     certificateId.style.display = "block";
                     certificateId.style.visibility = "visible";
                     certificateId.style.opacity = "1";
-                    certificateId.style.position = "absolute";
-                    certificateId.style.bottom = "35px";
-                    certificateId.style.left = "35px";
-                    certificateId.style.zIndex = "20";
                 }
             }
         });
@@ -517,5 +668,6 @@ async function downloadCertificatePDF() {
     }
 }
 </script>
+
 </body>
 </html>
