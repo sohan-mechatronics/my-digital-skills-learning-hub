@@ -392,58 +392,49 @@ async function downloadCertificatePDF() {
 
     const certificate = document.querySelector(".certificate");
 
-    const options = {
-        margin: 0,
-        filename: "SK-Engineering-Hub-Certificate.pdf",
+    const canvas = await html2canvas(certificate, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff"
+    });
 
-        image: {
-            type: "jpeg",
-            quality: 1
-        },
+    const imageData = canvas.toDataURL("image/jpeg", 1);
 
-        html2canvas: {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: "#ffffff",
-            scrollX: 0,
-            scrollY: 0
-        },
+    const pdf = new jspdf.jsPDF({
+        orientation: "landscape",
+        unit: "mm",
+        format: "a4"
+    });
 
-        jsPDF: {
-            unit: "mm",
-            format: "a4",
-            orientation: "landscape"
-        }
-    };
+    const pageWidth = 297;
+    const pageHeight = 210;
 
-    await html2pdf()
-        .set(options)
-        .from(certificate)
-        .toPdf()
-        .get("pdf")
-        .then(function (pdf) {
+    const margin = 8;
 
-            const pageWidth = pdf.internal.pageSize.getWidth();
-            const pageHeight = pdf.internal.pageSize.getHeight();
+    const availableWidth = pageWidth - (margin * 2);
+    const availableHeight = pageHeight - (margin * 2);
 
-            const imageWidth = 281;
-            const imageHeight = 190;
+    const ratio = Math.min(
+        availableWidth / canvas.width,
+        availableHeight / canvas.height
+    );
 
-            const x = (pageWidth - imageWidth) / 2;
-            const y = (pageHeight - imageHeight) / 2;
+    const imageWidth = canvas.width * ratio;
+    const imageHeight = canvas.height * ratio;
 
-            pdf.deletePage(1);
-            pdf.addPage("a4", "landscape");
-            pdf.addImage(
-                certificate,
-                "JPEG",
-                x,
-                y,
-                imageWidth,
-                imageHeight
-            );
-        })
-        .save();
+    const x = (pageWidth - imageWidth) / 2;
+    const y = (pageHeight - imageHeight) / 2;
+
+    pdf.addImage(
+        imageData,
+        "JPEG",
+        x,
+        y,
+        imageWidth,
+        imageHeight
+    );
+
+    pdf.save("SK-Engineering-Hub-Certificate.pdf");
 }
 </script>
 
