@@ -116,7 +116,6 @@ body {
 .detail {
     min-width: 150px;
 }
-
 .detail strong {
     display: block;
     color: #173b68;
@@ -125,7 +124,8 @@ body {
 }
 
 .detail span {
-    color: #99751e;
+    display: block;
+    color: #a47b20;
     font-size: 13px;
     font-weight: bold;
     text-transform: uppercase;
@@ -259,9 +259,9 @@ button {
             </div>
 
             <div class="detail">
-                <span>Date</span>
-                <strong id="date">--</strong>
-            </div>
+    <span>QUIZ ROUND</span>
+    <strong id="roundNumber">Round 1</strong>
+</div>
 
         </div>
 
@@ -317,6 +317,8 @@ button {
         data.score + "/" + data.total;
     document.getElementById("accuracy").textContent =
         data.percentage + "%";
+        document.getElementById("roundNumber").textContent =
+    "Round " + data.roundNumber;
     document.getElementById("date").textContent =
         new Date().toLocaleDateString("en-IN");
 
