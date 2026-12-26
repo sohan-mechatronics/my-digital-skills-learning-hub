@@ -189,6 +189,57 @@
                 padding: 18px;
             }
         }
+        /* SINGLE CONTINUOUS PERFORMANCE REPORT */
+
+.result-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(24, 48, 71, 0.12);
+}
+
+/* Remove individual card appearance */
+.result-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 12px;
+}
+
+/* Keep all report sections together */
+.result-section {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 18px 12px;
+    margin: 0;
+    border-top: 1px solid #dce5ed;
+}
+
+/* Score details in one compact row */
+.result-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin: 15px 0;
+    border-bottom: 2px solid #087e9e;
+}
+
+@media (max-width: 700px) {
+    .result-container {
+        padding: 12px;
+        margin: 8px auto;
+    }
+
+    .result-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
 
         @media print {
     @page {

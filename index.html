@@ -1442,66 +1442,54 @@ footer p {
     line-height: 1.6;
 }
 
-/* ANSWER REVIEW - FINAL COLOUR DESIGN */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 8mm;
+    }
 
-#quiz .quiz-review-answer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px;
-    margin: 9px 0;
-    font-size: 13px;
-    line-height: 1.6;
-}
+    html, body {
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
 
-/* Normal Your Answer label */
-#quiz .quiz-review-answer span {
-    color: #263f56;
-    font-weight: 400;
-}
+    .result-container {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
 
-/* Correct answer - GREEN */
-#quiz .quiz-review-item.review-correct .quiz-review-answer span:first-child {
-    color: #15803d;
-    font-weight: 600;
-}
+    .result-header,
+    .result-summary,
+    .result-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
 
-/* Incorrect answer - RED */
-#quiz .quiz-review-item.review-incorrect .quiz-review-answer span:first-child {
-    color: #dc2626;
-    font-weight: 600;
-}
+    .result-section {
+        padding: 12px !important;
+        margin-bottom: 10px !important;
+    }
 
-/* Correct Ans - GREEN */
-#quiz .quiz-review-correct-inline {
-    color: #15803d;
-    font-weight: 600;
-}
+    .result-actions {
+        display: none !important;
+    }
 
-/* Explanation */
-#quiz .quiz-review-explanation {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-    padding-top: 9px;
-    border-top: 1px solid #e5edf5;
-    font-size: 13px;
-    line-height: 1.6;
-}
+    .result-header h1 {
+        font-size: 20px !important;
+    }
 
-#quiz .quiz-review-explanation strong {
-    color: #087e9e;
-    font-size: 13px;
-    font-weight: 700;
-    flex-shrink: 0;
-}
+    .result-card {
+        padding: 10px !important;
+    }
 
-#quiz .quiz-review-explanation span {
-    color: #7c3aed;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.6;
+    .result-review-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
 }
 
 /* DASHBOARD FOOTER */
