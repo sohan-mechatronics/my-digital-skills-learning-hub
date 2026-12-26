@@ -76,9 +76,19 @@
         quizBox.innerHTML = `
             <h3>Topic-wise Interview Practice</h3>
 
-            <p>Select a category to begin your practice.</p>
+           <p>Select a category to begin your practice.</p>
 
-            <label for="quiz-topic">Select Category:</label>
+<label for="student-name">Student Name:</label>
+
+<input
+    type="text"
+    id="student-name"
+    placeholder="Enter your full name"
+    maxlength="50"
+    autocomplete="name"
+>
+
+<label for="quiz-topic">Select Category:</label>
 
             <select id="quiz-topic">
                 <option value="html">HTML</option>
@@ -128,10 +138,22 @@
         select.addEventListener("change", updateStatus);
         updateStatus();
 
-        document.getElementById("start-quiz")
-            .addEventListener("click", function () {
-                startCategory(select.value);
-            });
+       document.getElementById("start-quiz")
+    .addEventListener("click", function () {
+
+        const studentName = document
+            .getElementById("student-name")
+            .value.trim();
+
+        if (!studentName) {
+            alert("Please enter your name before starting the quiz.");
+            return;
+        }
+
+        sessionStorage.setItem("skStudentName", studentName);
+
+        startCategory(select.value);
+    });
     }
 
     function startCategory(category) {
