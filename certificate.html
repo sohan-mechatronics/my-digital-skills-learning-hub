@@ -139,6 +139,9 @@ body {
     font-size: 12px;
     color: #173b68;
     text-align: left;
+    z-index: 10;
+    display: block;
+    visibility: visible;
 }
 
 .signature {
@@ -203,7 +206,6 @@ button {
         display: none;
     }
 }
-
 .issue-date {
     position: absolute;
     top: 35px;
@@ -213,7 +215,9 @@ button {
     font-weight: bold;
     color: #173b68;
     text-align: left;
-    z-index: 2;
+    z-index: 10;
+    display: block;
+    visibility: visible;
 }
 </style>
 </head>
@@ -381,6 +385,8 @@ button {
     saveCertificate();
 
 })();
+</script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
@@ -391,51 +397,125 @@ async function downloadCertificatePDF() {
 
     const certificate = document.querySelector(".certificate");
 
-    const canvas = await html2canvas(certificate, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: "#ffffff"
-    });
+    if (!certificate) {
+        alert("Certificate not found!");
+        return;
+    }
 
-    const imageData = canvas.toDataURL("image/jpeg", 1);
+    const button = document.querySelector(".actions button");
 
-    const pdf = new jspdf.jsPDF({
-        orientation: "landscape",
-        unit: "mm",
-        format: "a4"
-    });
+    try {
 
-    const pageWidth = 297;
-    const pageHeight = 210;
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Preparing PDF...";
+        }
 
-    const margin = 8;
+        const canvas = await html2canvas(certificate, {
 
-    const availableWidth = pageWidth - (margin * 2);
-    const availableHeight = pageHeight - (margin * 2);
+            scale: 3,
+            useCORS: true,
+            backgroundColor: "#ffffff",
+            logging: false,
 
-    const ratio = Math.min(
-        availableWidth / canvas.width,
-        availableHeight / canvas.height
-    );
+            onclone: function (clonedDocument) {
 
-    const imageWidth = canvas.width * ratio;
-    const imageHeight = canvas.height * ratio;
+                const clonedCertificate =
+                    clonedDocument.querySelector(".certificate");
 
-    const x = (pageWidth - imageWidth) / 2;
-    const y = (pageHeight - imageHeight) / 2;
+                const inner =
+                    clonedDocument.querySelector(".inner-border");
 
-    pdf.addImage(
-        imageData,
-        "JPEG",
-        x,
-        y,
-        imageWidth,
-        imageHeight
-    );
+                const issueDate =
+                    clonedDocument.querySelector(".issue-date");
 
-    pdf.save("SK-Engineering-Hub-Certificate.pdf");
+                const certificateId =
+                    clonedDocument.querySelector(".certificate-id");
+
+                if (clonedCertificate) {
+                    clonedCertificate.style.overflow = "visible";
+                }
+
+                if (inner) {
+                    inner.style.position = "relative";
+                    inner.style.overflow = "visible";
+                }
+
+                if (issueDate) {
+                    issueDate.style.display = "block";
+                    issueDate.style.visibility = "visible";
+                    issueDate.style.opacity = "1";
+                    issueDate.style.position = "absolute";
+                    issueDate.style.top = "35px";
+                    issueDate.style.left = "35px";
+                    issueDate.style.zIndex = "20";
+                }
+
+                if (certificateId) {
+                    certificateId.style.display = "block";
+                    certificateId.style.visibility = "visible";
+                    certificateId.style.opacity = "1";
+                    certificateId.style.position = "absolute";
+                    certificateId.style.bottom = "35px";
+                    certificateId.style.left = "35px";
+                    certificateId.style.zIndex = "20";
+                }
+            }
+        });
+
+        const { jsPDF } = window.jspdf;
+
+        const pdf = new jsPDF({
+            orientation: "landscape",
+            unit: "mm",
+            format: "a4"
+        });
+
+        const pageWidth = 297;
+        const pageHeight = 210;
+        const margin = 8;
+
+        const availableWidth = pageWidth - (margin * 2);
+        const availableHeight = pageHeight - (margin * 2);
+
+        const ratio = Math.min(
+            availableWidth / canvas.width,
+            availableHeight / canvas.height
+        );
+
+        const imageWidth = canvas.width * ratio;
+        const imageHeight = canvas.height * ratio;
+
+        const x = (pageWidth - imageWidth) / 2;
+        const y = (pageHeight - imageHeight) / 2;
+
+        const imageData = canvas.toDataURL("image/jpeg", 1);
+
+        pdf.addImage(
+            imageData,
+            "JPEG",
+            x,
+            y,
+            imageWidth,
+            imageHeight
+        );
+
+        pdf.save("SK-Engineering-Hub-Certificate.pdf");
+
+    } catch (error) {
+
+        console.error("Certificate PDF Error:", error);
+
+        alert("PDF download failed: " + error.message);
+
+    } finally {
+
+        if (button) {
+            button.disabled = false;
+            button.textContent = "Download Certificate PDF";
+        }
+    }
 }
 </script>
-
 </body>
 </html>
