@@ -189,6 +189,66 @@
                 padding: 18px;
             }
         }
+
+        @media print {
+    @page {
+        size: A4 portrait;
+        margin: 8mm;
+    }
+
+    body {
+        padding: 0;
+        margin: 0;
+        background: white;
+        font-size: 9px;
+    }
+
+    .result-container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .result-header {
+        padding: 15px;
+        margin-bottom: 10px;
+    }
+
+    .result-header h1 {
+        font-size: 22px;
+    }
+
+    .result-summary {
+        gap: 6px;
+        margin: 10px 0;
+    }
+
+    .result-card {
+        padding: 8px;
+        box-shadow: none;
+    }
+
+    .result-section {
+        padding: 12px;
+        margin-bottom: 10px;
+        box-shadow: none;
+    }
+
+    .result-topic {
+        margin-bottom: 8px;
+    }
+
+    .result-actions {
+        display: none;
+    }
+
+    .result-section,
+    .result-card,
+    .result-topic,
+    .result-review-item {
+        break-inside: avoid;
+    }
+}
     </style>
 </head>
 
