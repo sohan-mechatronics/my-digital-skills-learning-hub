@@ -279,9 +279,15 @@ button {
 </div>
 
 <div class="actions">
-    <button onclick="window.print()">
+
+    <button onclick="downloadCertificate()">
         Download Certificate PDF
     </button>
+
+    <button onclick="window.print()">
+        Print Certificate
+    </button>
+
 </div>
 
 <script>
@@ -317,15 +323,114 @@ button {
         data.score + "/" + data.total;
     document.getElementById("accuracy").textContent =
         data.percentage + "%";
-        document.getElementById("roundNumber").textContent =
-    "Round " + data.roundNumber;
+    document.getElementById("roundNumber").textContent =
+        "Round " + data.roundNumber;
     document.getElementById("date").textContent =
         new Date().toLocaleDateString("en-IN");
 
     document.getElementById("certificateId").textContent =
         certificateId;
 
+    // AUTOMATIC SUPABASE CERTIFICATE SAVING
+
+    const SUPABASE_URL =
+        "https://cvwvrlkiqquzbxrenspm.supabase.co";
+
+    const SUPABASE_KEY =
+        "PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE";
+
+    async function saveCertificate() {
+
+        const savedKey = "skCertificateSaved_" + certificateId;
+
+        if (sessionStorage.getItem(savedKey)) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                `${SUPABASE_URL}/functions/v1/issue-certificate`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "apikey": SUPABASE_KEY
+                    },
+                    body: JSON.stringify({
+                        certificate_id: certificateId,
+                        student_name: student,
+                        quiz_category: data.category,
+                        score: data.score,
+                        accuracy: data.percentage,
+                        quiz_round: data.roundNumber
+                    })
+                }
+            );
+
+            const responseData = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    responseData.error || "Certificate saving failed."
+                );
+            }
+
+            sessionStorage.setItem(savedKey, "true");
+
+            console.log("Certificate saved successfully!");
+
+        } catch (error) {
+            console.error("Certificate saving error:", error);
+        }
+    }
+
+    saveCertificate();
+
 })();
+</script>
+
+<script>
+function downloadCertificate() {
+    const certificate = document.querySelector(".certificate");
+
+    const printWindow = window.open("", "_blank");
+
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>SK Engineering Hub Certificate</title>
+            <style>
+                @page {
+                    size: A4 landscape;
+                    margin: 0;
+                }
+
+                body {
+                    margin: 0;
+                    padding: 0;
+                }
+
+                .certificate {
+                    width: 297mm;
+                    height: 210mm;
+                    box-sizing: border-box;
+                }
+            </style>
+        </head>
+        <body>
+            ${certificate.outerHTML}
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+
+    printWindow.onload = function () {
+        printWindow.print();
+        printWindow.close();
+    };
+}
 </script>
 
 </body>

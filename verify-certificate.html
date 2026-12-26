@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate Verification | SK Engineering Hub</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #f1f4f8;
+    font-family: Calibri, Arial, sans-serif;
+}
+
+.verification-container {
+    width: 100%;
+    max-width: 520px;
+    padding: 40px;
+    background: #ffffff;
+    border: 2px solid #173b68;
+    border-top: 6px solid #c49a35;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(23, 59, 104, 0.12);
+    text-align: center;
+}
+
+.brand {
+    color: #173b68;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 25px 0 10px;
+    color: #173b68;
+    font-size: 30px;
+}
+
+.description {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+input:focus {
+    border-color: #173b68;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #173b68;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #244f82;
+}
+
+#verificationResult {
+    margin-top: 22px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="verification-container">
+
+    <div class="brand">SK ENGINEERING HUB</div>
+
+    <h1>Certificate Verification</h1>
+
+    <p class="description">
+        Enter your Certificate ID below to verify
+        your certificate.
+    </p>
+
+    <input
+        type="text"
+        id="certificateInput"
+        placeholder="Enter Certificate ID"
+    >
+
+    <button onclick="verifyCertificate()">
+        VERIFY CERTIFICATE
+    </button>
+
+    <div id="verificationResult" aria-live="polite"></div>
+
+</div>
+
+<script>
+const SUPABASE_URL = "https://cvwvrlkiqquzbxrenspm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7LH8Bs6kjzNcjWKTHGWMlA_95ZmBaNO";
+
+async function verifyCertificate() {
+
+    const certificateId = document
+        .getElementById("certificateInput")
+        .value.trim();
+
+    const result = document.getElementById("verificationResult");
+
+    if (!certificateId) {
+        result.style.color = "#dc2626";
+        result.textContent = "Please enter a Certificate ID.";
+        return;
+    }
+
+    result.style.color = "#64748b";
+    result.textContent = "Verifying certificate...";
+
+    try {
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/rpc/verify_certificate`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`
+                },
+                body: JSON.stringify({
+                    input_certificate_id: certificateId
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Database request failed.");
+        }
+
+        const data = await response.json();
+
+        if (!data || data.length === 0) {
+            result.style.color = "#dc2626";
+            result.textContent = "Certificate not found. Invalid Certificate ID.";
+            return;
+        }
+
+        const certificate = data[0];
+
+        if (certificate.status !== "valid") {
+            result.style.color = "#dc2626";
+            result.textContent = "This certificate is not valid.";
+            return;
+        }
+
+        result.style.color = "#15803d";
+        result.innerHTML = `
+            <h3>✓ Certificate Verified Successfully</h3>
+            <p><strong>Certificate ID:</strong> ${escapeHTML(certificate.certificate_id)}</p>
+            <p><strong>Student Name:</strong> ${escapeHTML(certificate.student_name)}</p>
+            <p><strong>Quiz Category:</strong> ${escapeHTML(certificate.quiz_category)}</p>
+            <p><strong>Score:</strong> ${certificate.score}</p>
+            <p><strong>Accuracy:</strong> ${certificate.accuracy}%</p>
+            <p><strong>Quiz Round:</strong> ${certificate.quiz_round}</p>
+            <p><strong>Issue Date:</strong> ${escapeHTML(certificate.issued_on)}</p>
+            <p><strong>Status:</strong> VALID</p>
+        `;
+
+    } catch (error) {
+        result.style.color = "#dc2626";
+        result.textContent =
+            "Verification failed. Please check your connection and try again.";
+        console.error(error);
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+</script>
+
+</body>
+</html>
