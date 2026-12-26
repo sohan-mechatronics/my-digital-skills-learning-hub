@@ -24,29 +24,55 @@ body {
     max-width: 1100px;
     min-height: 740px;
     margin: 20px auto;
-    padding: 38px;
-    background: #ffffff;
-    border: 3px solid #173b68;
-    box-shadow: 0 5px 20px #00000012;
+    padding: 28px;
+    text-align: center;
+    background: #fff;
+    border: 5px solid #173b68;
+    box-shadow: 0 8px 28px rgba(20, 43, 72, 0.15);
 }
 
+/* Elegant gold inner frame */
 .certificate::before {
     content: "";
     position: absolute;
-    inset: 8px;
-    border: 1.5px solid #c49a35;
+    inset: 9px;
+    border: 2px solid #c49a35;
+    pointer-events: none;
+}
+
+/* Fine navy accent frame */
+.certificate::after {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border: 1px solid #173b68;
     pointer-events: none;
 }
 
 .inner-border {
     position: relative;
     z-index: 1;
-    min-height: 650px;
-    padding: 35px 25px;
-    border: 1px solid #d7dfe9;
-    background: #ffffff;
+    min-height: 660px;
+    padding: 45px 35px;
+    border: 1px solid #d9c58e;
+    background: #fff;
 }
 
+/* Geometric gold corner accents */
+.inner-border {
+    background-image:
+        linear-gradient(#c49a35, #c49a35),
+        linear-gradient(#c49a35, #c49a35),
+        linear-gradient(#c49a35, #c49a35),
+        linear-gradient(#c49a35, #c49a35);
+    background-size:
+        48px 3px, 3px 48px,
+        48px 3px, 3px 48px;
+    background-position:
+        top left, top left,
+        bottom right, bottom right;
+    background-repeat: no-repeat;
+}
 .certificate-title {
     margin: 35px 0 20px;
     font-family: Calibri, Arial, sans-serif;
