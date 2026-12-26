@@ -181,6 +181,11 @@
 
     const resultContent = document.getElementById("result-content");
     const categoryHeading = document.getElementById("result-category");
+    const studentHeading = document.getElementById("result-student");
+
+const studentName = sessionStorage.getItem("skStudentName") || "Student";
+
+studentHeading.textContent = "Student Name: " + studentName;
 
     const savedResult = sessionStorage.getItem("skQuizResult");
 
