@@ -24,42 +24,39 @@ body {
     max-width: 1100px;
     min-height: 740px;
     margin: 20px auto;
-    padding: 55px 65px;
-    text-align: center;
-    background: #fff;
-    border: 12px double #c49a35;
-    outline: 4px solid #173b68;
-    outline-offset: -22px;
-    box-shadow: 0 5px 25px #0002;
+    padding: 38px;
+    background: #ffffff;
+    border: 3px solid #173b68;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+.certificate::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1.5px solid #c49a35;
+    pointer-events: none;
 }
 
 .inner-border {
-    border: 2px solid #173b68;
-    min-height: 610px;
+    position: relative;
+    z-index: 1;
+    min-height: 650px;
     padding: 35px 25px;
-}
-
-.brand {
-    color: #173b68;
-    font-size: 19px;
-    font-weight: bold;
-    letter-spacing: 3px;
+    border: 1px solid #d7dfe9;
+    background: #ffffff;
 }
 
 .certificate-title {
-    margin: 35px 0 12px;
-    font-size: 42px;
+    margin: 35px 0 20px;
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 38px;
+    font-weight: 700;
     color: #173b68;
-    letter-spacing: 2px;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: 1px;
 }
-
-.subtitle {
-    color: #a47b20;
-    font-size: 18px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
 .presented {
     margin-top: 35px;
     font-size: 17px;
@@ -182,7 +179,9 @@ button {
 <div class="certificate">
     <div class="inner-border">
 
-        <div class="brand">SK ENGINEERING HUB</div>
+        <h1 class="certificate-title">
+    CERTIFICATE OF ACHIEVEMENT
+</h1>
 
         <h1 class="certificate-title">
             CERTIFICATE
