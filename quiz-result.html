@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result | SK Engineering Hub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f8;
+            color: #183047;
+            padding: 25px;
+        }
+
+        .result-container {
+            max-width: 1050px;
+            margin: 30px auto;
+        }
+
+        .result-header {
+            background: #101d30;
+            color: white;
+            padding: 25px;
+            border-radius: 14px;
+            text-align: center;
+            border-bottom: 4px solid #16b8cf;
+        }
+
+        .result-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .result-header p {
+            color: #b9d8e8;
+        }
+
+        .result-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .result-card {
+            background: white;
+            padding: 22px 12px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px #18304712;
+            border-top: 4px solid #079db5;
+        }
+
+        .result-card span {
+            font-size: 13px;
+            color: #526779;
+        }
+
+        .result-card h2 {
+            margin-top: 12px;
+            font-size: 28px;
+            color: #087e9e;
+        }
+
+        .result-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px #18304712;
+        }
+
+        .result-section h2 {
+            margin-bottom: 18px;
+            font-size: 21px;
+        }
+
+        .result-topic {
+            margin-bottom: 17px;
+        }
+
+        .topic-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .progress-track {
+            height: 9px;
+            background: #e5edf4;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #087e9e, #20c5d8);
+            border-radius: 20px;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .result-actions button {
+            background: #087e9e;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .result-actions button:hover {
+            background: #075c78;
+        }
+
+        .empty-result {
+            text-align: center;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 12px;
+            }
+
+            .result-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .result-header h1 {
+                font-size: 22px;
+            }
+
+            .result-section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="result-container">
+
+        <header class="result-header">
+            <h1>QUIZ PERFORMANCE REPORT</h1>
+            <p>SK ENGINEERING HUB</p>
+            <p id="result-category">Your Quiz Results</p>
+        </header>
+
+        <div id="result-content">
+            <div class="empty-result">
+                <h2>Loading Quiz Result...</h2>
+                <p>Please wait.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+(function () {
+
+    const resultContent = document.getElementById("result-content");
+    const categoryHeading = document.getElementById("result-category");
+
+    const savedResult = sessionStorage.getItem("skQuizResult");
+
+    if (!savedResult) {
+        resultContent.innerHTML = `
+            <div class="empty-result">
+                <h2>No Quiz Result Found</h2>
+                <p>Please complete a quiz first.</p>
+                <a href="index.html#quiz">Go to Quiz</a>
+            </div>
+        `;
+        return;
+    }
+
+    const data = JSON.parse(savedResult);
+
+    function safeText(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    categoryHeading.textContent =
+        `${data.category} | Round ${data.roundNumber}`;
+
+    const topicHTML = Object.entries(data.topicResults || {})
+        .map(([topic, result]) => {
+
+            const rate = result.total
+                ? Math.round((result.correct / result.total) * 100)
+                : 0;
+
+            return `
+                <div class="result-topic">
+                    <div class="topic-info">
+                        <strong>${safeText(topic)}</strong>
+                        <span>${result.correct}/${result.total} (${rate}%)</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill"
+                             style="width: ${rate}%">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+    const reviewHTML = (data.answers || [])
+        .map((answer, index) => {
+
+            const selectedAnswer =
+                answer.options?.[answer.selected] ?? "Not answered";
+
+            const correctAnswer =
+                answer.options?.[answer.correctAnswer] ?? "Not available";
+
+            return `
+                <div class="result-topic">
+                    <h3>Q${index + 1}. ${safeText(answer.question)}</h3>
+
+                    <p style="margin-top:10px;">
+                        Your Answer:
+                        <strong style="color:${answer.isCorrect ? "#15803d" : "#dc2626"}">
+                            ${safeText(selectedAnswer)}
+                            (${answer.isCorrect ? "Correct" : "Incorrect"})
+                        </strong>
+                    </p>
+
+                    ${!answer.isCorrect ? `
+                        <p style="margin-top:6px;">
+                            Correct Answer:
+                            <strong style="color:#15803d">
+                                ${safeText(correctAnswer)}
+                            </strong>
+                        </p>
+                    ` : ""}
+
+                    <p style="margin-top:8px; color:#7c3aed;">
+                        <strong style="color:#087e9e;">EXP:</strong>
+                        ${safeText(answer.explanation || "Explanation not available.")}
+                    </p>
+                </div>
+            `;
+        }).join("");
+
+    resultContent.innerHTML = `
+
+        <section class="result-summary">
+
+            <div class="result-card">
+                <span>Total Questions</span>
+                <h2>${data.total}</h2>
+            </div>
+
+            <div class="result-card">
+                <span>Correct Answers</span>
+                <h2>${data.score}</h2>
+            </div>
+
+            <div class="result-card">
+                <span>Incorrect Answers</span>
+                <h2>${data.total - data.score}</h2>
+            </div>
+
+            <div class="result-card">
+                <span>Accuracy</span>
+                <h2>${data.percentage}%</h2>
+            </div>
+
+        </section>
+
+        <section class="result-section">
+            <h2>Topic-wise Performance</h2>
+            ${topicHTML || "<p>No topic data available.</p>"}
+        </section>
+
+        <section class="result-section">
+            <h2>Answer Review</h2>
+            ${reviewHTML || "<p>No answer review available.</p>"}
+        </section>
+
+        <div class="result-actions">
+            <button onclick="window.location.href='index.html#quiz'">
+                Back to Quiz
+            </button>
+
+            <button onclick="window.print()">
+                Print Result
+            </button>
+        </div>
+
+    `;
+
+})();
+</script>
+
+</body>
+</html>

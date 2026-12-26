@@ -59,6 +59,17 @@
 
         return result;
     }
+    function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function (char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
 
     function showStartScreen() {
 
@@ -170,7 +181,7 @@
                 Topic: ${item.topic || "General"}
             </p>
 
-            <h3>${item.question}</h3>
+           <h3>${escapeHTML(item.question)}</h3>
 
             <div id="quiz-options" class="quiz-options-list">
 
@@ -181,8 +192,7 @@
                         <span class="option-label">
                             ${String.fromCharCode(65 + index)}.
                         </span>
-
-                        <span class="option-text">${option}</span>
+                        <span class="option-text">${escapeHTML(option)}</span>
                     </button>
                 `).join("")}
 
@@ -277,71 +287,143 @@
                 topicResults[topic].correct++;
             }
         });
+    // SAVE QUIZ RESULT FOR THE DEDICATED RESULT PAGE
 
-        quizBox.innerHTML = `
-            <h2>Round Completed!</h2>
+const quizResultData = {
+    score: score,
+    total: total,
+    percentage: percentage,
+    category: categoryNames[selectedCategory],
+    roundNumber: roundNumber,
+    remainingQuestions: remainingQuestions.length,
+    topicResults: topicResults,
+    answers: answers
+};
 
-            <h1>${score} / ${total}</h1>
+sessionStorage.setItem(
+    "skQuizResult",
+    JSON.stringify(quizResultData)
+);
 
-            <h3>Your Score: ${percentage}%</h3>
+window.location.href = "quiz-result.html";
+return;
 
-            <hr>
+       quizBox.innerHTML = `
+    <div class="quiz-dashboard">
 
-            <h3>Topic-wise Performance</h3>
+        <div class="quiz-dashboard-header">
+            <h2>Quiz Performance Dashboard</h2>
+            <p>Round ${roundNumber} | ${categoryNames[selectedCategory]}</p>
+        </div>
 
-            ${Object.keys(topicResults).map(topic => {
+        <!-- THREE-PART PERFORMANCE ROW -->
+        <div class="quiz-top-summary">
 
-                const result = topicResults[topic];
+            <!-- LEFT: YOUR SCORE -->
+            <div class="quiz-score-overview">
+                <div class="quiz-score-main">
+                    <span class="quiz-score-label">Your Score</span>
+                    <h1>${score}<span> / ${total}</span></h1>
+                    <p>${percentage}% Accuracy</p>
+                </div>
+            </div>
 
-                return `
-                    <p>
-                        <strong>${topic}</strong>:
-                        ${result.correct} / ${result.total}
-                    </p>
-                `;
+            <!-- CENTRE: PERFORMANCE OVERVIEW -->
+            <div class="quiz-overview-panel">
+                <h3>Performance Overview</h3>
 
-            }).join("")}
+                <div class="quiz-score-cards">
+                    <div class="quiz-stat-card">
+                        <span>Total Questions</span>
+                        <h3>${total}</h3>
+                    </div>
 
-            <hr>
+                    <div class="quiz-stat-card">
+                        <span>Correct Answers</span>
+                        <h3>${score}</h3>
+                    </div>
 
+                    <div class="quiz-stat-card">
+                        <span>Incorrect Answers</span>
+                        <h3>${total - score}</h3>
+                    </div>
+
+                    <div class="quiz-stat-card">
+                        <span>Accuracy</span>
+                        <h3>${percentage}%</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: TOPIC-WISE PERFORMANCE -->
+            <div class="quiz-topic-panel">
+                <h3>Topic-wise Performance</h3>
+
+                <div class="quiz-topic-list">
+                    ${Object.keys(topicResults).map(topic => {
+                        const result = topicResults[topic];
+                        const rate = Math.round(
+                            (result.correct / result.total) * 100
+                        );
+
+                        return `
+                            <div class="quiz-topic-item">
+                                <div class="quiz-topic-info">
+                                    <strong>${escapeHTML(topic)}</strong>
+                                    <span>${result.correct}/${result.total}</span>
+                                </div>
+
+                                <div class="quiz-progress-track">
+                                    <div class="quiz-progress-fill"
+                                         style="width: ${rate}%">
+                                    </div>
+                                </div>
+
+                                <small>${rate}% Accuracy</small>
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="quiz-dashboard-section">
             <h3>Answer Review</h3>
 
-            ${answers.map((answer, index) => `
-                <div class="quiz-review-item">
+            <div class="quiz-review-list">
+    ${answers.map((answer, index) => `
+        <div class="quiz-review-item ${answer.isCorrect ? "review-correct" : "review-incorrect"}">
 
-                    <p>
-                        <strong>Q${index + 1}.</strong>
-                        ${answer.question}
-                    </p>
+            <div class="quiz-review-heading">
+                <strong>Q. ${escapeHTML(answer.question)}</strong>
+            </div>
 
-                    <p>
-                        Your Answer:
-                        ${answer.options[answer.selected]}
-                    </p>
+            <div class="quiz-review-answer">
+                <span>
+                    Your answer: ${escapeHTML(answer.options[answer.selected])}
+                    (${answer.isCorrect ? "Correct" : "Incorrect"})
+                </span>
 
-                    <p>
-                        Correct Answer:
-                        ${answer.options[answer.correctAnswer]}
-                    </p>
+                ${!answer.isCorrect ? `
+                    <span class="quiz-review-correct-inline">
+                        | Correct Ans: ${escapeHTML(answer.options[answer.correctAnswer])}
+                    </span>
+                ` : ""}
+            </div>
 
-                    <p>
-                        ${answer.isCorrect ? "Correct" : "Incorrect"}
-                    </p>
+            <div class="quiz-review-explanation">
+                <strong>EXP:</strong>
+                <span>${escapeHTML(answer.explanation || "Explanation not available.")}</span>
+            </div>
 
-                    <p>
-                        <strong>Explanation:</strong>
-                        ${answer.explanation || "Explanation not available."}
-                    </p>
+        </div>
+    `).join("")}
+</div>
+        </div>
 
-                </div>
-            `).join("")}
-
-            <hr>
-
-            <p>
-                Questions remaining:
-                ${remainingQuestions.length}
-            </p>
+        <div class="quiz-dashboard-footer">
+            <p>Questions remaining: ${remainingQuestions.length}</p>
 
             <button type="button"
                 class="primary-button"
@@ -361,8 +443,10 @@
                 id="change-category">
                 Change Category
             </button>
-        `;
+        </div>
 
+    </div>
+`;
         document.getElementById("next-round")
             .addEventListener("click", function () {
 
