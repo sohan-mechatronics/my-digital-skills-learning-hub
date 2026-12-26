@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK Engineering Hub | Achievement Certificate</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #e9edf3;
+    font-family: Calibri, Arial, sans-serif;
+    color: #172b4d;
+}
+
+.certificate {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 740px;
+    margin: 20px auto;
+    padding: 55px 65px;
+    text-align: center;
+    background: #fff;
+    border: 12px double #c49a35;
+    outline: 4px solid #173b68;
+    outline-offset: -22px;
+    box-shadow: 0 5px 25px #0002;
+}
+
+.inner-border {
+    border: 2px solid #173b68;
+    min-height: 610px;
+    padding: 35px 25px;
+}
+
+.brand {
+    color: #173b68;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.certificate-title {
+    margin: 35px 0 12px;
+    font-size: 42px;
+    color: #173b68;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #a47b20;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.presented {
+    margin-top: 35px;
+    font-size: 17px;
+}
+
+.student-name {
+    margin: 18px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #c49a35;
+    display: inline-block;
+    min-width: 400px;
+    font-size: 36px;
+    font-weight: bold;
+    color: #173b68;
+    text-transform: uppercase;
+}
+
+.description {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin: 35px 0;
+}
+
+.detail {
+    min-width: 150px;
+}
+
+.detail strong {
+    display: block;
+    color: #173b68;
+    font-size: 21px;
+    margin-top: 8px;
+}
+
+.detail span {
+    color: #99751e;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.certificate-id {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #555;
+}
+
+.signature {
+    margin-top: 55px;
+    text-align: right;
+    padding-right: 45px;
+    color: #173b68;
+    font-weight: bold;
+}
+
+.signature-line {
+    display: inline-block;
+    width: 180px;
+    border-top: 2px solid #c49a35;
+    padding-top: 8px;
+}
+
+.actions {
+    text-align: center;
+    margin: 25px;
+}
+
+button {
+    background: #173b68;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .certificate {
+        width: 297mm;
+        height: 210mm;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .inner-border {
+        min-height: 0;
+        height: 100%;
+    }
+
+    .actions {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="certificate">
+    <div class="inner-border">
+
+        <div class="brand">SK ENGINEERING HUB</div>
+
+        <h1 class="certificate-title">
+            CERTIFICATE
+        </h1>
+
+        <div class="subtitle">OF ACHIEVEMENT</div>
+
+        <p class="presented">
+            This certificate is proudly presented to
+        </p>
+
+        <div class="student-name" id="studentName">
+            STUDENT NAME
+        </div>
+
+        <p class="description">
+            For successfully completing the online assessment in
+            <strong id="quizCategory">Quiz Category</strong>.
+            <br>
+            This certificate recognises the learner's assessment performance.
+        </p>
+
+        <div class="details">
+
+            <div class="detail">
+                <span>Score</span>
+                <strong id="score">0/10</strong>
+            </div>
+
+            <div class="detail">
+                <span>Accuracy</span>
+                <strong id="accuracy">0%</strong>
+            </div>
+
+            <div class="detail">
+                <span>Date</span>
+                <strong id="date">--</strong>
+            </div>
+
+        </div>
+
+        <div class="certificate-id">
+            Certificate ID: <strong id="certificateId"></strong>
+        </div>
+
+        <div class="signature">
+            <div class="signature-line">
+                SK Engineering Hub
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="actions">
+    <button onclick="window.print()">
+        Download Certificate PDF
+    </button>
+</div>
+
+<script>
+(function () {
+
+    const result = sessionStorage.getItem("skQuizResult");
+    const student = sessionStorage.getItem("skStudentName") || "Student";
+
+    if (!result) {
+        document.body.innerHTML =
+            "<h2 style='text-align:center'>No quiz result found. Please complete a quiz first.</h2>";
+        return;
+    }
+
+    const data = JSON.parse(result);
+
+    let certificateId =
+        sessionStorage.getItem("skCertificateId");
+
+    if (!certificateId) {
+        certificateId =
+            "SKEH-" +
+            Date.now().toString(36).toUpperCase() +
+            "-" +
+            Math.random().toString(36).substring(2, 7).toUpperCase();
+
+        sessionStorage.setItem("skCertificateId", certificateId);
+    }
+
+    document.getElementById("studentName").textContent = student;
+    document.getElementById("quizCategory").textContent = data.category;
+    document.getElementById("score").textContent =
+        data.score + "/" + data.total;
+    document.getElementById("accuracy").textContent =
+        data.percentage + "%";
+    document.getElementById("date").textContent =
+        new Date().toLocaleDateString("en-IN");
+
+    document.getElementById("certificateId").textContent =
+        certificateId;
+
+})();
+</script>
+
+</body>
+</html>
