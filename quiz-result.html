@@ -473,19 +473,60 @@ studentHeading.textContent = "Student Name: " + studentName;
         </section>
 
         <div class="result-actions">
-            <button onclick="window.location.href='index.html#quiz'">
-                Back to Quiz
-            </button>
 
-            <button onclick="window.print()">
-                Print Result
-            </button>
-            <button onclick="window.location.href='certificate.html'">
-    Generate Certificate
+    <button onclick="window.print()">
+        PRINT RESULT
+    </button>
+
+    <button onclick="window.location.href='certificate.html'">
+        GENERATE CERTIFICATE
+    </button>
+<button
+    id="moveNextRoundBtn"
+    ${data.remainingQuestions === 0 ? "disabled" : ""}>
+    MOVE NEXT ROUND
 </button>
-        </div>
+
+    <button id="changeCategoryBtn">
+        CHANGE CATEGORY
+    </button>
+
+    <button id="startRoundOneBtn">
+        START FROM ROUND 1
+    </button>
+
+</div>
 
     `;
+
+    // MOVE NEXT ROUND
+    document.getElementById("moveNextRoundBtn")
+        .addEventListener("click", function () {
+
+            if (data.remainingQuestions === 0) {
+                alert("All questions have been completed.");
+                return;
+            }
+
+            sessionStorage.setItem("skQuizAction", "next");
+            window.location.href = "index.html#quiz";
+        });
+
+    // CHANGE CATEGORY
+    document.getElementById("changeCategoryBtn")
+        .addEventListener("click", function () {
+
+            sessionStorage.setItem("skQuizAction", "change");
+            window.location.href = "index.html#quiz";
+        });
+
+    // START FROM ROUND 1
+    document.getElementById("startRoundOneBtn")
+        .addEventListener("click", function () {
+
+            sessionStorage.setItem("skQuizAction", "restart");
+            window.location.href = "index.html#quiz";
+        });
 
 })();
 </script>

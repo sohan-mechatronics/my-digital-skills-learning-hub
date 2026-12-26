@@ -1,12 +1,16 @@
 /* ==========================================
    MY DIGITAL SKILLS LEARNING HUB
    INTERACTIVE QUIZ SYSTEM
+   10 QUESTION ROUND + NO REPEAT + RESUME
 ========================================== */
 
 (function () {
     "use strict";
 
     const ROUND_SIZE = 10;
+
+    const STATE_KEY = "skQuizState";
+    const ACTION_KEY = "skQuizAction";
 
     let selectedCategory = "";
     let remainingQuestions = [];
@@ -49,6 +53,7 @@
         english: "English Language & Communication Skills"
     };
 
+    // SHUFFLE QUESTION BANK
     function shuffle(array) {
         const result = [...array];
 
@@ -59,36 +64,67 @@
 
         return result;
     }
-    function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[char];
-    });
-}
 
+    // HTML SECURITY
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    // SAVE QUIZ PROGRESS
+    function saveQuizState() {
+        const state = {
+            selectedCategory: selectedCategory,
+            remainingQuestions: remainingQuestions,
+            roundNumber: roundNumber
+        };
+
+        sessionStorage.setItem(
+            STATE_KEY,
+            JSON.stringify(state)
+        );
+    }
+
+    // LOAD SAVED QUIZ PROGRESS
+    function loadQuizState() {
+        try {
+            const saved = sessionStorage.getItem(STATE_KEY);
+
+            if (!saved) return null;
+
+            return JSON.parse(saved);
+        } catch (error) {
+            console.error("Unable to load quiz state:", error);
+            return null;
+        }
+    }
+
+    // START SCREEN
     function showStartScreen() {
 
         quizBox.innerHTML = `
             <h3>Topic-wise Interview Practice</h3>
 
-           <p>Select a category to begin your practice.</p>
+            <p>Select a category to begin your practice.</p>
 
-<label for="student-name">Student Name:</label>
+            <label for="student-name">Student Name:</label>
 
-<input
-    type="text"
-    id="student-name"
-    placeholder="Enter your full name"
-    maxlength="50"
-    autocomplete="name"
->
+            <input
+                type="text"
+                id="student-name"
+                placeholder="Enter your full name"
+                maxlength="50"
+                autocomplete="name"
+            >
 
-<label for="quiz-topic">Select Category:</label>
+            <label for="quiz-topic">Select Category:</label>
 
             <select id="quiz-topic">
                 <option value="html">HTML</option>
@@ -118,7 +154,8 @@
 
             <p id="quiz-bank-status"></p>
 
-            <button type="button"
+            <button
+                type="button"
                 class="primary-button"
                 id="start-quiz">
                 Start Quiz
@@ -127,38 +164,50 @@
 
         const select = document.getElementById("quiz-topic");
         const status = document.getElementById("quiz-bank-status");
+        const nameInput = document.getElementById("student-name");
+
+        nameInput.value =
+            sessionStorage.getItem("skStudentName") || "";
 
         function updateStatus() {
-            const bank = window.quizQuestionBank?.[select.value] || [];
+            const bank =
+                window.quizQuestionBank?.[select.value] || [];
 
             status.textContent =
                 bank.length + " questions available in this category.";
         }
 
         select.addEventListener("change", updateStatus);
+
         updateStatus();
 
-       document.getElementById("start-quiz")
-    .addEventListener("click", function () {
+        document.getElementById("start-quiz")
+            .addEventListener("click", function () {
 
-        const studentName = document
-            .getElementById("student-name")
-            .value.trim();
+                const studentName = nameInput.value.trim();
 
-        if (!studentName) {
-            alert("Please enter your name before starting the quiz.");
-            return;
-        }
+                if (!studentName) {
+                    alert("Please enter your name before starting the quiz.");
+                    return;
+                }
 
-        sessionStorage.setItem("skStudentName", studentName);
+                sessionStorage.setItem(
+                    "skStudentName",
+                    studentName
+                );
 
-        startCategory(select.value);
-    });
+                sessionStorage.removeItem("skQuizResult");
+                sessionStorage.removeItem(STATE_KEY);
+
+                startCategory(select.value);
+            });
     }
 
+    // START A CATEGORY FROM THE BEGINNING
     function startCategory(category) {
 
-        const bank = window.quizQuestionBank?.[category] || [];
+        const bank =
+            window.quizQuestionBank?.[category] || [];
 
         if (bank.length === 0) {
             alert("Question bank is not available yet.");
@@ -166,31 +215,47 @@
         }
 
         selectedCategory = category;
+
+        // Shuffle once at the beginning.
+        // Questions are removed from this array as rounds begin.
         remainingQuestions = shuffle(bank);
 
         roundNumber = 1;
 
+        sessionStorage.removeItem("skQuizResult");
+
         startNextRound();
     }
 
+    // START NEXT ROUND
     function startNextRound() {
 
+        if (remainingQuestions.length === 0) {
+            alert("All questions in this category have been completed.");
+            return;
+        }
+
+        // Takes up to 10 questions.
+        // If fewer than 10 remain, all remaining questions are used.
         currentRound = remainingQuestions.splice(0, ROUND_SIZE);
 
         currentIndex = 0;
         score = 0;
         answers = [];
 
+        saveQuizState();
+
         showQuestion();
     }
 
+    // DISPLAY QUESTION
     function showQuestion() {
 
         const item = currentRound[currentIndex];
 
         quizBox.innerHTML = `
             <p>
-                <strong>${categoryNames[selectedCategory]}</strong>
+                <strong>${escapeHTML(categoryNames[selectedCategory])}</strong>
                 | Round ${roundNumber}
             </p>
 
@@ -200,21 +265,27 @@
             </p>
 
             <p>
-                Topic: ${item.topic || "General"}
+                Topic: ${escapeHTML(item.topic || "General")}
             </p>
 
-           <h3>${escapeHTML(item.question)}</h3>
+            <h3>${escapeHTML(item.question)}</h3>
 
             <div id="quiz-options" class="quiz-options-list">
 
                 ${item.options.map((option, index) => `
-                    <button type="button"
+                    <button
+                        type="button"
                         class="primary-button quiz-option"
                         data-index="${index}">
+
                         <span class="option-label">
                             ${String.fromCharCode(65 + index)}.
                         </span>
-                        <span class="option-text">${escapeHTML(option)}</span>
+
+                        <span class="option-text">
+                            ${escapeHTML(option)}
+                        </span>
+
                     </button>
                 `).join("")}
 
@@ -222,13 +293,15 @@
 
             <p id="quiz-feedback"></p>
 
-            <button type="button"
+            <button
+                type="button"
                 class="primary-button"
                 id="next-question"
                 disabled>
                 Next Question
             </button>
         `;
+
         document.querySelectorAll(".quiz-option")
             .forEach(button => {
 
@@ -240,7 +313,9 @@
 
                     const correct = selected === item.answer;
 
-                    if (correct) score++;
+                    if (correct) {
+                        score++;
+                    }
 
                     answers[currentIndex] = {
                         question: item.question,
@@ -249,7 +324,9 @@
                         correctAnswer: item.answer,
                         isCorrect: correct,
                         options: item.options,
-                        explanation: item.explanation || "Explanation not available."
+                        explanation:
+                            item.explanation ||
+                            "Explanation not available."
                     };
 
                     document.querySelectorAll(".quiz-option")
@@ -266,9 +343,11 @@
                             : "Incorrect! Correct answer: " +
                               item.options[item.answer]) +
                         " | Explanation: " +
-                        (item.explanation || "Explanation not available.");
+                        (item.explanation ||
+                         "Explanation not available.");
 
-                    document.getElementById("next-question").disabled = false;
+                    document.getElementById("next-question")
+                        .disabled = false;
                 });
             });
 
@@ -285,16 +364,21 @@
             });
     }
 
+    // DISPLAY RESULT
     function showResult() {
 
         const total = currentRound.length;
-        const percentage = Math.round((score / total) * 100);
+
+        const percentage =
+            total > 0
+                ? Math.round((score / total) * 100)
+                : 0;
 
         const topicResults = {};
 
         answers.forEach(answer => {
 
-            const topic = answer.topic;
+            const topic = answer.topic || "General";
 
             if (!topicResults[topic]) {
                 topicResults[topic] = {
@@ -309,186 +393,96 @@
                 topicResults[topic].correct++;
             }
         });
-    // SAVE QUIZ RESULT FOR THE DEDICATED RESULT PAGE
 
-const quizResultData = {
-    score: score,
-    total: total,
-    percentage: percentage,
-    category: categoryNames[selectedCategory],
-    roundNumber: roundNumber,
-    remainingQuestions: remainingQuestions.length,
-    topicResults: topicResults,
-    answers: answers
-};
+        // SAVE REMAINING QUESTIONS AND CURRENT ROUND
+        saveQuizState();
 
-sessionStorage.setItem(
-    "skQuizResult",
-    JSON.stringify(quizResultData)
-);
+        // SAVE RESULT FOR RESULT PAGE
+        const quizResultData = {
+            score: score,
+            total: total,
+            percentage: percentage,
+            category: categoryNames[selectedCategory],
+            selectedCategory: selectedCategory,
+            roundNumber: roundNumber,
+            remainingQuestions: remainingQuestions.length,
+            topicResults: topicResults,
+            answers: answers
+        };
 
-window.location.href = "quiz-result.html";
-return;
+        sessionStorage.setItem(
+            "skQuizResult",
+            JSON.stringify(quizResultData)
+        );
 
-       quizBox.innerHTML = `
-    <div class="quiz-dashboard">
-
-        <div class="quiz-dashboard-header">
-            <h2>Quiz Performance Dashboard</h2>
-            <p>Round ${roundNumber} | ${categoryNames[selectedCategory]}</p>
-        </div>
-
-        <!-- THREE-PART PERFORMANCE ROW -->
-        <div class="quiz-top-summary">
-
-            <!-- LEFT: YOUR SCORE -->
-            <div class="quiz-score-overview">
-                <div class="quiz-score-main">
-                    <span class="quiz-score-label">Your Score</span>
-                    <h1>${score}<span> / ${total}</span></h1>
-                    <p>${percentage}% Accuracy</p>
-                </div>
-            </div>
-
-            <!-- CENTRE: PERFORMANCE OVERVIEW -->
-            <div class="quiz-overview-panel">
-                <h3>Performance Overview</h3>
-
-                <div class="quiz-score-cards">
-                    <div class="quiz-stat-card">
-                        <span>Total Questions</span>
-                        <h3>${total}</h3>
-                    </div>
-
-                    <div class="quiz-stat-card">
-                        <span>Correct Answers</span>
-                        <h3>${score}</h3>
-                    </div>
-
-                    <div class="quiz-stat-card">
-                        <span>Incorrect Answers</span>
-                        <h3>${total - score}</h3>
-                    </div>
-
-                    <div class="quiz-stat-card">
-                        <span>Accuracy</span>
-                        <h3>${percentage}%</h3>
-                    </div>
-                </div>
-            </div>
-
-            <!-- RIGHT: TOPIC-WISE PERFORMANCE -->
-            <div class="quiz-topic-panel">
-                <h3>Topic-wise Performance</h3>
-
-                <div class="quiz-topic-list">
-                    ${Object.keys(topicResults).map(topic => {
-                        const result = topicResults[topic];
-                        const rate = Math.round(
-                            (result.correct / result.total) * 100
-                        );
-
-                        return `
-                            <div class="quiz-topic-item">
-                                <div class="quiz-topic-info">
-                                    <strong>${escapeHTML(topic)}</strong>
-                                    <span>${result.correct}/${result.total}</span>
-                                </div>
-
-                                <div class="quiz-progress-track">
-                                    <div class="quiz-progress-fill"
-                                         style="width: ${rate}%">
-                                    </div>
-                                </div>
-
-                                <small>${rate}% Accuracy</small>
-                            </div>
-                        `;
-                    }).join("")}
-                </div>
-            </div>
-
-        </div>
-
-        <div class="quiz-dashboard-section">
-            <h3>Answer Review</h3>
-
-            <div class="quiz-review-list">
-    ${answers.map((answer, index) => `
-        <div class="quiz-review-item ${answer.isCorrect ? "review-correct" : "review-incorrect"}">
-
-            <div class="quiz-review-heading">
-                <strong>Q. ${escapeHTML(answer.question)}</strong>
-            </div>
-
-            <div class="quiz-review-answer">
-                <span>
-                    Your answer: ${escapeHTML(answer.options[answer.selected])}
-                    (${answer.isCorrect ? "Correct" : "Incorrect"})
-                </span>
-
-                ${!answer.isCorrect ? `
-                    <span class="quiz-review-correct-inline">
-                        | Correct Ans: ${escapeHTML(answer.options[answer.correctAnswer])}
-                    </span>
-                ` : ""}
-            </div>
-
-            <div class="quiz-review-explanation">
-                <strong>EXP:</strong>
-                <span>${escapeHTML(answer.explanation || "Explanation not available.")}</span>
-            </div>
-
-        </div>
-    `).join("")}
-</div>
-        </div>
-
-        <div class="quiz-dashboard-footer">
-            <p>Questions remaining: ${remainingQuestions.length}</p>
-
-            <button type="button"
-                class="primary-button"
-                id="next-round"
-                ${remainingQuestions.length === 0 ? "disabled" : ""}>
-                Next 10 Questions
-            </button>
-
-            <button type="button"
-                class="primary-button"
-                id="restart-quiz">
-                Start Fresh Practice
-            </button>
-
-            <button type="button"
-                class="primary-button"
-                id="change-category">
-                Change Category
-            </button>
-        </div>
-
-    </div>
-`;
-        document.getElementById("next-round")
-            .addEventListener("click", function () {
-
-                if (remainingQuestions.length === 0) return;
-
-                roundNumber++;
-
-                startNextRound();
-            });
-
-        document.getElementById("restart-quiz")
-            .addEventListener("click", function () {
-
-                startCategory(selectedCategory);
-            });
-
-        document.getElementById("change-category")
-            .addEventListener("click", showStartScreen);
+        // OPEN DEDICATED RESULT PAGE
+        window.location.href = "quiz-result.html";
     }
 
-    showStartScreen();
+    // RESTORE QUIZ AFTER RETURNING FROM RESULT PAGE
+    function restoreQuiz(action) {
+
+        const savedState = loadQuizState();
+
+        if (!savedState || !savedState.selectedCategory) {
+            showStartScreen();
+            return;
+        }
+
+        selectedCategory = savedState.selectedCategory;
+
+        remainingQuestions =
+            Array.isArray(savedState.remainingQuestions)
+                ? savedState.remainingQuestions
+                : [];
+
+        roundNumber = Number(savedState.roundNumber) || 1;
+
+        // NEXT ROUND
+        if (action === "next") {
+
+            if (remainingQuestions.length === 0) {
+                alert("All questions in this category have been completed.");
+                showStartScreen();
+                return;
+            }
+
+            roundNumber++;
+
+            startNextRound();
+            return;
+        }
+
+        // START FRESH PRACTICE IN SAME CATEGORY
+        if (action === "restart") {
+
+            startCategory(selectedCategory);
+            return;
+        }
+
+        // CHANGE CATEGORY
+        if (action === "change") {
+
+            showStartScreen();
+            return;
+        }
+
+        showStartScreen();
+    }
+
+    // CHECK WHETHER USER RETURNED FROM RESULT PAGE
+    const pendingAction =
+        sessionStorage.getItem(ACTION_KEY);
+
+    if (pendingAction) {
+
+        sessionStorage.removeItem(ACTION_KEY);
+
+        restoreQuiz(pendingAction);
+
+    } else {
+
+        showStartScreen();
+    }
 
 })();
